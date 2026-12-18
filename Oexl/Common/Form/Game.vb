@@ -2,8 +2,9 @@
 Public Class Game
 
 
-    Dim GameLibrary As String = My.Settings.OperatorRoot & "\" & My.Settings.OperatorName & "\Software\Game\Library"
-    Dim RomLibrary As String = GameLibrary & "\ROM"
+    Dim GameRoot As String = My.Settings.OperatorRoot & "\" & My.Settings.OperatorName & "\Software\Game"
+    Dim GameLibrary As String = GameRoot & "\Library"
+    Dim RomLibrary As String = GameRoot & "\ROM"
     Dim EmulatorRoot As String = My.Settings.OperatorRoot & "\" & My.Settings.OperatorName & "\Software\Emulation"
 
 
@@ -62,19 +63,19 @@ Public Class Game
     Dim GameLibDir As String = GameLibrary
 
 
-    Dim GameboyDir As String = GameLibDir & "\Gameboy Advanced" 'A:\Software\Gaming\Library\Gameboy Advanced (Please fix)
+    Dim GameboyDir As String = RomLibrary & "\Gameboy Advance"
 
-    Dim PlayStationDir As String = GameLibDir + "\PlayStation"
-    Dim PlayStation2Dir As String = GameLibDir + "\PlayStation2"
-    Dim PlayStation3Dir As String = GameLibDir + "\PlayStation3"
+    Dim PlayStationDir As String = RomLibrary & "\PlayStation"
+    Dim PlayStation2Dir As String = RomLibrary & "\PlayStation2"
+    Dim PlayStation3Dir As String = RomLibrary & "\PlayStation3"
     Dim WinDir As String = GameLibDir
-    Dim XboxDir As String = GameLibDir + "\Xbox"
-    Dim Xbox360Dir As String = GameLibDir + "\Xbox360"
-    Dim Nintendo64Dir As String = GameLibDir + "\Nintendo64"
-    Dim GameCubeDir As String = GameLibDir + "\GameCube"
-    Dim WiiDir As String = GameLibDir + "\Wii"
-    Dim WiiUDir As String = GameLibDir + "\WiiU"
-    Dim SwitchDir As String = GameLibDir + "\Switch"
+    Dim XboxDir As String = RomLibrary & "\Xbox"
+    Dim Xbox360Dir As String = RomLibrary & "\Xbox360"
+    Dim Nintendo64Dir As String = RomLibrary & "\Nintendo64"
+    Dim GameCubeDir As String = RomLibrary & "\GameCube"
+    Dim WiiDir As String = RomLibrary & "\Wii"
+    Dim WiiUDir As String = RomLibrary & "\WiiU"
+    Dim SwitchDir As String = RomLibrary & "\Switch"
 
     Dim CurrentDir As String = GameLibDir
 
@@ -300,15 +301,15 @@ Public Class Game
 
             Case = "Xbox"
                 GameList = ListGamesXbox
-                CurrentDir = XboxDir + "\rom"
+                CurrentDir = XboxDir
 
             Case = "Playstation"
                 GameList = ListGamesPlaystation
-                CurrentDir = PlayStationDir + "\rom"
+                CurrentDir = PlayStationDir
 
             Case = "Nintendo"
                 GameList = ListGamesNintendo
-                CurrentDir = GameboyDir + "\rom"
+                CurrentDir = GameboyDir
 
         End Select
 

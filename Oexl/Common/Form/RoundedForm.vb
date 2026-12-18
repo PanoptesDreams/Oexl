@@ -25,10 +25,6 @@ Public Class RoundedForm
     ' Form Loading event handler
     Private Sub RoundedForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
-        PictureBoxClose.Location = New Point(Me.ClientSize.Width - PictureBoxClose.Width - 3, 3)
-        PictureBoxMax.Location = New Point(Me.ClientSize.Width - PictureBoxMax.Width - 3, PictureBoxClose.Location.Y + PictureBoxMax.Width + 3)
-        PictureBoxMinimize.Location = New Point(Me.ClientSize.Width - PictureBoxMinimize.Width - 3, PictureBoxMax.Location.Y + PictureBoxMinimize.Width + 3)
-
         BackColor = My.Settings.OperatorColorPrimary
         ForeColor = My.Settings.OperatorColorSecondary
 

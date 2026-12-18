@@ -51,7 +51,7 @@
 
     Private Sub ButtonNotes_Click(sender As Object, e As EventArgs) Handles ButtonNotes.Click
 
-        Summon(Notes)
+        Summon(Notebook)
 
     End Sub
 
@@ -115,5 +115,21 @@
 
     Private Sub ButtonThemeMode_Click(sender As Object, e As EventArgs) Handles ButtonThemeMode.Click
         MsgBox(GetTheme.ToString)
+    End Sub
+
+    Private Sub ButtonMusic_Click(sender As Object, e As EventArgs) Handles ButtonMusic.Click
+        Summon(Music)
+    End Sub
+
+    Private Sub ButtonNoptix_Click(sender As Object, e As EventArgs) Handles ButtonNoptix.Click
+        Summon(FormNoptix)
+    End Sub
+
+    Private Sub ButtonNewToolbox_Click(sender As Object, e As EventArgs) Handles ButtonNewToolbox.Click
+        Summon(FormToolbox)
+    End Sub
+
+    Private Sub ButtonReplicationChamber_Click(sender As Object, e As EventArgs) Handles ButtonReplicationChamber.Click
+        Summon(FormReplicationChamber)
     End Sub
 End Class

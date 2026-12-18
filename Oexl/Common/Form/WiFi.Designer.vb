@@ -32,31 +32,31 @@ Partial Class WiFi
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(2817, 5)
+        Me.PictureBoxClose.Location = New System.Drawing.Point(2751, 5)
         Me.PictureBoxClose.Margin = New System.Windows.Forms.Padding(4, 14, 14, 5)
-        Me.PictureBoxClose.Padding = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.PictureBoxClose.Padding = New System.Windows.Forms.Padding(2)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(2817, 42)
+        Me.PictureBoxMax.Location = New System.Drawing.Point(2751, 42)
         Me.PictureBoxMax.Margin = New System.Windows.Forms.Padding(4, 14, 14, 5)
-        Me.PictureBoxMax.Padding = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.PictureBoxMax.Padding = New System.Windows.Forms.Padding(2)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(2817, 78)
+        Me.PictureBoxMinimize.Location = New System.Drawing.Point(2751, 78)
         Me.PictureBoxMinimize.Margin = New System.Windows.Forms.Padding(4, 14, 14, 5)
-        Me.PictureBoxMinimize.Padding = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.PictureBoxMinimize.Padding = New System.Windows.Forms.Padding(2)
         '
         'TextBoxSSID
         '
         Me.TextBoxSSID.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TextBoxSSID.Location = New System.Drawing.Point(15, 15)
+        Me.TextBoxSSID.Location = New System.Drawing.Point(15, 62)
         Me.TextBoxSSID.Margin = New System.Windows.Forms.Padding(13)
         Me.TextBoxSSID.Name = "TextBoxSSID"
         Me.TextBoxSSID.ReadOnly = True
-        Me.TextBoxSSID.Size = New System.Drawing.Size(424, 26)
+        Me.TextBoxSSID.Size = New System.Drawing.Size(414, 26)
         Me.TextBoxSSID.TabIndex = 1
         Me.TextBoxSSID.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
@@ -64,11 +64,11 @@ Partial Class WiFi
         '
         Me.TextBoxPassword.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TextBoxPassword.Location = New System.Drawing.Point(15, 76)
+        Me.TextBoxPassword.Location = New System.Drawing.Point(15, 114)
         Me.TextBoxPassword.Margin = New System.Windows.Forms.Padding(13)
         Me.TextBoxPassword.Name = "TextBoxPassword"
         Me.TextBoxPassword.ReadOnly = True
-        Me.TextBoxPassword.Size = New System.Drawing.Size(424, 26)
+        Me.TextBoxPassword.Size = New System.Drawing.Size(414, 26)
         Me.TextBoxPassword.TabIndex = 2
         Me.TextBoxPassword.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
@@ -76,14 +76,14 @@ Partial Class WiFi
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(510, 117)
+        Me.ClientSize = New System.Drawing.Size(444, 155)
         Me.Controls.Add(Me.TextBoxPassword)
         Me.Controls.Add(Me.TextBoxSSID)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(6, 8, 6, 8)
         Me.Name = "WiFi"
-        Me.Padding = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.Padding = New System.Windows.Forms.Padding(2)
         Me.Text = "WiFi"
         Me.Controls.SetChildIndex(Me.TextBoxSSID, 0)
         Me.Controls.SetChildIndex(Me.TextBoxPassword, 0)

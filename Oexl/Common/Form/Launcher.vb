@@ -60,7 +60,7 @@
 
     Private Sub PositionElements()
 
-        PictureBoxOperatorAvatar.Location = New Point(Me.Width / 2 - PictureBoxOperatorAvatar.Width / 2, Me.Height / 2 - PictureBoxOperatorAvatar.Height / 2) ' fix
+        ' PictureBoxOperatorAvatar.Location = New Point(Me.Width / 2 - PictureBoxOperatorAvatar.Width / 2, Me.Height / 2 - PictureBoxOperatorAvatar.Height / 2) ' fix
 
     End Sub
 

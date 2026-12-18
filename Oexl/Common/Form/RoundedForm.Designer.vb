@@ -52,7 +52,7 @@ Partial Class RoundedForm
         Me.PictureBoxMax.BackgroundImage = Global.Oexl.My.Resources.Resources.square_grey
         Me.PictureBoxMax.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBoxMax.Cursor = System.Windows.Forms.Cursors.Arrow
-        Me.PictureBoxMax.Location = New System.Drawing.Point(1849, 34)
+        Me.PictureBoxMax.Location = New System.Drawing.Point(1816, 10)
         Me.PictureBoxMax.Margin = New System.Windows.Forms.Padding(3, 9, 9, 3)
         Me.PictureBoxMax.Name = "PictureBoxMax"
         Me.PictureBoxMax.Padding = New System.Windows.Forms.Padding(1)
@@ -67,7 +67,7 @@ Partial Class RoundedForm
         Me.PictureBoxMinimize.BackgroundImage = Global.Oexl.My.Resources.Resources.triangle_grey
         Me.PictureBoxMinimize.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBoxMinimize.Cursor = System.Windows.Forms.Cursors.Arrow
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(1849, 58)
+        Me.PictureBoxMinimize.Location = New System.Drawing.Point(1783, 10)
         Me.PictureBoxMinimize.Margin = New System.Windows.Forms.Padding(3, 9, 9, 3)
         Me.PictureBoxMinimize.Name = "PictureBoxMinimize"
         Me.PictureBoxMinimize.Padding = New System.Windows.Forms.Padding(1)
@@ -77,7 +77,7 @@ Partial Class RoundedForm
         '
         'RoundedForm
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(10.0!, 22.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.ClientSize = New System.Drawing.Size(1880, 1000)

@@ -32,15 +32,18 @@ Partial Class WebHome
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(1266, -7)
+        Me.PictureBoxClose.Location = New System.Drawing.Point(1146, 11)
+        Me.PictureBoxClose.Margin = New System.Windows.Forms.Padding(3, 8, 8, 3)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(1266, 17)
+        Me.PictureBoxMax.Location = New System.Drawing.Point(1146, 32)
+        Me.PictureBoxMax.Margin = New System.Windows.Forms.Padding(3, 8, 8, 3)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(1266, 41)
+        Me.PictureBoxMinimize.Location = New System.Drawing.Point(1146, 54)
+        Me.PictureBoxMinimize.Margin = New System.Windows.Forms.Padding(3, 8, 8, 3)
         '
         'WebViewHome
         '
@@ -50,23 +53,23 @@ Partial Class WebHome
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.WebViewHome.CreationProperties = Nothing
         Me.WebViewHome.DefaultBackgroundColor = System.Drawing.Color.White
-        Me.WebViewHome.Location = New System.Drawing.Point(6, 6)
+        Me.WebViewHome.Location = New System.Drawing.Point(5, 5)
         Me.WebViewHome.Name = "WebViewHome"
-        Me.WebViewHome.Size = New System.Drawing.Size(1268, 888)
-        Me.WebViewHome.Source = New System.Uri("https://wikipedia.org/", System.UriKind.Absolute)
+        Me.WebViewHome.Size = New System.Drawing.Size(1135, 807)
+        Me.WebViewHome.Source = New System.Uri("http://localhost", System.UriKind.Absolute)
         Me.WebViewHome.TabIndex = 3
         Me.WebViewHome.ZoomFactor = 1.0R
         '
         'WebHome
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(10.0!, 22.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1300, 900)
+        Me.ClientSize = New System.Drawing.Size(1170, 818)
         Me.Controls.Add(Me.WebViewHome)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "WebHome"
-        Me.Padding = New System.Windows.Forms.Padding(3, 3, 23, 3)
+        Me.Padding = New System.Windows.Forms.Padding(3, 3, 27, 3)
         Me.Text = "WebHome"
         Me.Controls.SetChildIndex(Me.PictureBoxClose, 0)
         Me.Controls.SetChildIndex(Me.PictureBoxMax, 0)

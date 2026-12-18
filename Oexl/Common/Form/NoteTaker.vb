@@ -24,7 +24,7 @@
             ' MessageBox.Show("Note saved to " & fileName)
             PicStatus.Image = My.Resources.complete
 
-            Notes.PopulateListBoxWithFileNames(folderPath)
+            Notebook.PopulateListBoxWithFileNames(folderPath)
 
 
 

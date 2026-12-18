@@ -1,7 +1,8 @@
-﻿Public Class TrayIcon
+Public Class TrayIcon
 
 
     Private Sub TrayIcon_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
 
         Height = Screen.PrimaryScreen.Bounds.Height
         Width = Screen.PrimaryScreen.Bounds.Width
@@ -9,6 +10,13 @@
         Positioner(Me, "Center-Center")
 
         PrepareTray()
+
+        If My.Settings.DestructiveWarning = True Then
+
+            MsgBox("This application has highly destructive abilities, please understand what you are doing before proceeding.", MsgBoxStyle.Critical, "WARNING!")
+
+        End If
+
 
         Summon(Launcher)
 
@@ -83,9 +91,7 @@
 
     Private Sub UpdateToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles UpdateToolStripMenuItem.Click
 
-        Dim updateBin As String = "O:\Hewe\Software\Shell\Oexl\update.bat"
-        Process.Start(updateBin)
-        Application.Exit()
+        Summon(Updater)
 
     End Sub
 End Class

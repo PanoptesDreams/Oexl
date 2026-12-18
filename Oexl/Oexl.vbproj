@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -16,6 +16,8 @@
     <Deterministic>false</Deterministic>
     <TargetFrameworkProfile />
     <IsWebBootstrapper>false</IsWebBootstrapper>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
@@ -30,8 +32,6 @@
     <ApplicationVersion>0.0.1.0</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
-    <NuGetPackageImportStamp>
-    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -227,10 +227,31 @@
     <Compile Include="Common\Form\DiagnosticPanel.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Common\Form\FormToolbox.Designer.vb">
+      <DependentUpon>FormToolbox.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Common\Form\FormToolbox.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Form\FormReplicationChamber.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Form\FormWatcher.Designer.vb">
+      <DependentUpon>FormWatcher.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Common\Form\FormWatcher.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Common\Form\Game.Designer.vb">
       <DependentUpon>Game.vb</DependentUpon>
     </Compile>
     <Compile Include="Common\Form\Game.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Form\GBA.Designer.vb">
+      <DependentUpon>GBA.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Common\Form\GBA.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Common\Form\Launcher.Designer.vb">
@@ -245,10 +266,10 @@
     <Compile Include="Common\Form\Music.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Common\Form\Notes.Designer.vb">
-      <DependentUpon>Notes.vb</DependentUpon>
+    <Compile Include="Common\Form\Notebook.Designer.vb">
+      <DependentUpon>Notebook.vb</DependentUpon>
     </Compile>
-    <Compile Include="Common\Form\Notes.vb">
+    <Compile Include="Common\Form\Notebook.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Common\Form\NoteTaker.Designer.vb">
@@ -273,6 +294,12 @@
       <DependentUpon>Recap.vb</DependentUpon>
     </Compile>
     <Compile Include="Common\Form\Recap.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\Form\FormNoptix.Designer.vb">
+      <DependentUpon>FormNoptix.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Common\Form\FormNoptix.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Common\Form\RoundedForm.Designer.vb">
@@ -384,6 +411,9 @@
     <Compile Include="Settings.vb" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="..\build.ps1">
+      <LogicalName>Oexl.Replication.build.ps1</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="Common\Form\AlcoholCalulator.resx">
       <DependentUpon>AlcoholCalulator.vb</DependentUpon>
     </EmbeddedResource>
@@ -402,8 +432,17 @@
     <EmbeddedResource Include="Common\Form\DiagnosticPanel.resx">
       <DependentUpon>DiagnosticPanel.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Common\Form\FormToolbox.resx">
+      <DependentUpon>FormToolbox.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\Form\FormWatcher.resx">
+      <DependentUpon>FormWatcher.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Common\Form\Game.resx">
       <DependentUpon>Game.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\Form\GBA.resx">
+      <DependentUpon>GBA.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Common\Form\Launcher.resx">
       <DependentUpon>Launcher.vb</DependentUpon>
@@ -411,8 +450,8 @@
     <EmbeddedResource Include="Common\Form\Music.resx">
       <DependentUpon>Music.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Common\Form\Notes.resx">
-      <DependentUpon>Notes.vb</DependentUpon>
+    <EmbeddedResource Include="Common\Form\Notebook.resx">
+      <DependentUpon>Notebook.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Common\Form\NoteTaker.resx">
       <DependentUpon>NoteTaker.vb</DependentUpon>
@@ -422,6 +461,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Common\Form\Recap.resx">
       <DependentUpon>Recap.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Common\Form\FormNoptix.resx">
+      <DependentUpon>FormNoptix.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Common\Form\RoundedForm.resx">
       <DependentUpon>RoundedForm.vb</DependentUpon>
@@ -494,7 +536,6 @@
     </None>
     <None Include="App.config" />
     <None Include="packages.config" />
-    <None Include="panoptes-root.pfx" />
     <None Include="panoptesdreams.pfx" />
   </ItemGroup>
   <ItemGroup>

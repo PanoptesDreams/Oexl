@@ -1,4 +1,4 @@
-﻿Public Class Notes
+﻿Public Class Notebook
 
     Dim folderPath As String = My.Settings.OperatorRoot & "\" & My.Settings.OperatorName & "\Operator\Note"
 

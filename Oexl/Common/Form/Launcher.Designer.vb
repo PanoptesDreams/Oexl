@@ -38,31 +38,31 @@ Partial Class Launcher
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(1083, 3)
+        Me.PictureBoxClose.Location = New System.Drawing.Point(965, 3)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(1083, 22)
+        Me.PictureBoxMax.Location = New System.Drawing.Point(965, 21)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(1083, 41)
+        Me.PictureBoxMinimize.Location = New System.Drawing.Point(965, 39)
         '
         'LabelOperatorName
         '
         Me.LabelOperatorName.AutoSize = True
-        Me.LabelOperatorName.Location = New System.Drawing.Point(7, 41)
+        Me.LabelOperatorName.Location = New System.Drawing.Point(7, 39)
         Me.LabelOperatorName.Name = "LabelOperatorName"
-        Me.LabelOperatorName.Size = New System.Drawing.Size(115, 21)
+        Me.LabelOperatorName.Size = New System.Drawing.Size(114, 20)
         Me.LabelOperatorName.TabIndex = 1
         Me.LabelOperatorName.Text = "OperatorName"
         '
         'LabelGreeting
         '
         Me.LabelGreeting.AutoSize = True
-        Me.LabelGreeting.Location = New System.Drawing.Point(7, 20)
+        Me.LabelGreeting.Location = New System.Drawing.Point(7, 19)
         Me.LabelGreeting.Name = "LabelGreeting"
-        Me.LabelGreeting.Size = New System.Drawing.Size(70, 21)
+        Me.LabelGreeting.Size = New System.Drawing.Size(71, 20)
         Me.LabelGreeting.TabIndex = 2
         Me.LabelGreeting.Text = "Greeting"
         '
@@ -70,9 +70,9 @@ Partial Class Launcher
         '
         Me.PictureBoxOperatorAvatar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
         Me.PictureBoxOperatorAvatar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.PictureBoxOperatorAvatar.Location = New System.Drawing.Point(305, 14)
+        Me.PictureBoxOperatorAvatar.Location = New System.Drawing.Point(363, 13)
         Me.PictureBoxOperatorAvatar.Name = "PictureBoxOperatorAvatar"
-        Me.PictureBoxOperatorAvatar.Size = New System.Drawing.Size(51, 52)
+        Me.PictureBoxOperatorAvatar.Size = New System.Drawing.Size(51, 50)
         Me.PictureBoxOperatorAvatar.TabIndex = 3
         Me.PictureBoxOperatorAvatar.TabStop = False
         '
@@ -80,10 +80,10 @@ Partial Class Launcher
         '
         Me.PictureBoxToolbox.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
         Me.PictureBoxToolbox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.PictureBoxToolbox.Location = New System.Drawing.Point(249, 14)
+        Me.PictureBoxToolbox.Location = New System.Drawing.Point(249, 13)
         Me.PictureBoxToolbox.Name = "PictureBoxToolbox"
         Me.PictureBoxToolbox.Padding = New System.Windows.Forms.Padding(3)
-        Me.PictureBoxToolbox.Size = New System.Drawing.Size(51, 52)
+        Me.PictureBoxToolbox.Size = New System.Drawing.Size(51, 50)
         Me.PictureBoxToolbox.TabIndex = 4
         Me.PictureBoxToolbox.TabStop = False
         '
@@ -91,18 +91,18 @@ Partial Class Launcher
         '
         Me.PictureBoxShutdown.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
         Me.PictureBoxShutdown.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.PictureBoxShutdown.Location = New System.Drawing.Point(362, 14)
+        Me.PictureBoxShutdown.Location = New System.Drawing.Point(306, 13)
         Me.PictureBoxShutdown.Name = "PictureBoxShutdown"
         Me.PictureBoxShutdown.Padding = New System.Windows.Forms.Padding(3)
-        Me.PictureBoxShutdown.Size = New System.Drawing.Size(51, 52)
+        Me.PictureBoxShutdown.Size = New System.Drawing.Size(51, 50)
         Me.PictureBoxShutdown.TabIndex = 5
         Me.PictureBoxShutdown.TabStop = False
         '
         'Launcher
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 21.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(942, 220)
+        Me.ClientSize = New System.Drawing.Size(824, 83)
         Me.Controls.Add(Me.PictureBoxShutdown)
         Me.Controls.Add(Me.PictureBoxToolbox)
         Me.Controls.Add(Me.PictureBoxOperatorAvatar)
@@ -114,6 +114,9 @@ Partial Class Launcher
         Me.Name = "Launcher"
         Me.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Text = "Launcher"
+        Me.Controls.SetChildIndex(Me.PictureBoxClose, 0)
+        Me.Controls.SetChildIndex(Me.PictureBoxMax, 0)
+        Me.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
         Me.Controls.SetChildIndex(Me.LabelOperatorName, 0)
         Me.Controls.SetChildIndex(Me.LabelGreeting, 0)
         Me.Controls.SetChildIndex(Me.PictureBoxOperatorAvatar, 0)

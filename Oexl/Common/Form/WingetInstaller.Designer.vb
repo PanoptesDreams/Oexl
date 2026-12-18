@@ -33,22 +33,22 @@ Partial Class WingetInstaller
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(369, 3)
+        Me.PictureBoxClose.Location = New System.Drawing.Point(367, 10)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(369, 24)
+        Me.PictureBoxMax.Location = New System.Drawing.Point(334, 10)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(369, 45)
+        Me.PictureBoxMinimize.Location = New System.Drawing.Point(301, 10)
         '
         'ComboBoxApps
         '
         Me.ComboBoxApps.FormattingEnabled = True
         Me.ComboBoxApps.Location = New System.Drawing.Point(6, 6)
         Me.ComboBoxApps.Name = "ComboBoxApps"
-        Me.ComboBoxApps.Size = New System.Drawing.Size(282, 28)
+        Me.ComboBoxApps.Size = New System.Drawing.Size(289, 28)
         Me.ComboBoxApps.TabIndex = 3
         '
         'TextBox1
@@ -56,12 +56,12 @@ Partial Class WingetInstaller
         Me.TextBox1.Location = New System.Drawing.Point(6, 40)
         Me.TextBox1.Multiline = True
         Me.TextBox1.Name = "TextBox1"
-        Me.TextBox1.Size = New System.Drawing.Size(282, 251)
+        Me.TextBox1.Size = New System.Drawing.Size(289, 258)
         Me.TextBox1.TabIndex = 4
         '
         'ButtonExecute
         '
-        Me.ButtonExecute.Location = New System.Drawing.Point(304, 211)
+        Me.ButtonExecute.Location = New System.Drawing.Point(311, 218)
         Me.ButtonExecute.Name = "ButtonExecute"
         Me.ButtonExecute.Size = New System.Drawing.Size(83, 80)
         Me.ButtonExecute.TabIndex = 5
@@ -72,7 +72,7 @@ Partial Class WingetInstaller
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(390, 302)
+        Me.ClientSize = New System.Drawing.Size(398, 302)
         Me.Controls.Add(Me.ButtonExecute)
         Me.Controls.Add(Me.TextBox1)
         Me.Controls.Add(Me.ComboBoxApps)

@@ -43,6 +43,9 @@ Partial Class Toolbox
         Me.ButtonWifi = New Oexl.RoundedButton()
         Me.ButtonNoptix = New Oexl.RoundedButton()
         Me.ButtonThemeMode = New Oexl.RoundedButton()
+        Me.ButtonMusic = New Oexl.RoundedButton()
+        Me.ButtonNewToolbox = New Oexl.RoundedButton()
+        Me.ButtonReplicationChamber = New Oexl.RoundedButton()
         CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -50,15 +53,15 @@ Partial Class Toolbox
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(400, 2)
+        Me.PictureBoxClose.Location = New System.Drawing.Point(343, 10)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(402, 23)
+        Me.PictureBoxMax.Location = New System.Drawing.Point(343, 43)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(402, 45)
+        Me.PictureBoxMinimize.Location = New System.Drawing.Point(343, 76)
         '
         'ButtonAddFont
         '
@@ -280,11 +283,47 @@ Partial Class Toolbox
         Me.ButtonThemeMode.Text = "ThemeMode"
         Me.ButtonThemeMode.UseVisualStyleBackColor = False
         '
+        'ButtonMusic
+        '
+        Me.ButtonMusic.BackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(154, Byte), Integer), CType(CType(215, Byte), Integer))
+        Me.ButtonMusic.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.ButtonMusic.Location = New System.Drawing.Point(118, 132)
+        Me.ButtonMusic.Name = "ButtonMusic"
+        Me.ButtonMusic.Size = New System.Drawing.Size(106, 57)
+        Me.ButtonMusic.TabIndex = 20
+        Me.ButtonMusic.Text = "Music"
+        Me.ButtonMusic.UseVisualStyleBackColor = False
+        '
+        'ButtonNewToolbox
+        '
+        Me.ButtonNewToolbox.BackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(154, Byte), Integer), CType(CType(215, Byte), Integer))
+        Me.ButtonNewToolbox.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.ButtonNewToolbox.Location = New System.Drawing.Point(6, 446)
+        Me.ButtonNewToolbox.Name = "ButtonNewToolbox"
+        Me.ButtonNewToolbox.Size = New System.Drawing.Size(106, 57)
+        Me.ButtonNewToolbox.TabIndex = 21
+        Me.ButtonNewToolbox.Text = "new Toolbox"
+        Me.ButtonNewToolbox.UseVisualStyleBackColor = False
+        '
+        'ButtonReplicationChamber
+        '
+        Me.ButtonReplicationChamber.BackColor = System.Drawing.Color.FromArgb(CType(CType(215, Byte), Integer), CType(CType(154, Byte), Integer), CType(CType(215, Byte), Integer))
+        Me.ButtonReplicationChamber.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.ButtonReplicationChamber.Location = New System.Drawing.Point(118, 258)
+        Me.ButtonReplicationChamber.Name = "ButtonReplicationChamber"
+        Me.ButtonReplicationChamber.Size = New System.Drawing.Size(106, 57)
+        Me.ButtonReplicationChamber.TabIndex = 22
+        Me.ButtonReplicationChamber.Text = "Replication" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Chamber"
+        Me.ButtonReplicationChamber.UseVisualStyleBackColor = False
+        '
         'Toolbox
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(374, 579)
+        Me.Controls.Add(Me.ButtonNewToolbox)
+        Me.Controls.Add(Me.ButtonReplicationChamber)
+        Me.Controls.Add(Me.ButtonMusic)
         Me.Controls.Add(Me.ButtonThemeMode)
         Me.Controls.Add(Me.ButtonNoptix)
         Me.Controls.Add(Me.ButtonWifi)
@@ -333,6 +372,9 @@ Partial Class Toolbox
         Me.Controls.SetChildIndex(Me.ButtonWifi, 0)
         Me.Controls.SetChildIndex(Me.ButtonNoptix, 0)
         Me.Controls.SetChildIndex(Me.ButtonThemeMode, 0)
+        Me.Controls.SetChildIndex(Me.ButtonMusic, 0)
+        Me.Controls.SetChildIndex(Me.ButtonNewToolbox, 0)
+        Me.Controls.SetChildIndex(Me.ButtonReplicationChamber, 0)
         CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
@@ -360,4 +402,7 @@ Partial Class Toolbox
     Friend WithEvents ButtonWifi As RoundedButton
     Friend WithEvents ButtonNoptix As RoundedButton
     Friend WithEvents ButtonThemeMode As RoundedButton
+    Friend WithEvents ButtonMusic As RoundedButton
+    Friend WithEvents ButtonNewToolbox As RoundedButton
+    Friend WithEvents ButtonReplicationChamber As RoundedButton
 End Class

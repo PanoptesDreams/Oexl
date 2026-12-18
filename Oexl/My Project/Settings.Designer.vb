@@ -245,6 +245,90 @@ Namespace My
                 Me("FormRadius") = value
             End Set
         End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
+        Public Property DestructiveWarning() As Boolean
+            Get
+                Return CType(Me("DestructiveWarning"),Boolean)
+            End Get
+            Set
+                Me("DestructiveWarning") = value
+            End Set
+        End Property
+
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property ReplicationSourcePath() As String
+            Get
+                Return CType(Me("ReplicationSourcePath"),String)
+            End Get
+            Set
+                Me("ReplicationSourcePath") = value
+            End Set
+        End Property
+
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property ReplicationOutputRoot() As String
+            Get
+                Return CType(Me("ReplicationOutputRoot"),String)
+            End Get
+            Set
+                Me("ReplicationOutputRoot") = value
+            End Set
+        End Property
+
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Release")>  _
+        Public Property ReplicationBuildConfiguration() As String
+            Get
+                Return CType(Me("ReplicationBuildConfiguration"),String)
+            End Get
+            Set
+                Me("ReplicationBuildConfiguration") = value
+            End Set
+        End Property
+
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Local")>  _
+        Public Property ReplicationSourceType() As String
+            Get
+                Return CType(Me("ReplicationSourceType"),String)
+            End Get
+            Set
+                Me("ReplicationSourceType") = value
+            End Set
+        End Property
+
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property ReplicationRemoteUrl() As String
+            Get
+                Return CType(Me("ReplicationRemoteUrl"),String)
+            End Get
+            Set
+                Me("ReplicationRemoteUrl") = value
+            End Set
+        End Property
+
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property ReplicationRemoteBranch() As String
+            Get
+                Return CType(Me("ReplicationRemoteBranch"),String)
+            End Get
+            Set
+                Me("ReplicationRemoteBranch") = value
+            End Set
+        End Property
     End Class
 End Namespace
 
