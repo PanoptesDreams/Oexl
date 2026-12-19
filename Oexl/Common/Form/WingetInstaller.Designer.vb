@@ -1,6 +1,6 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class WingetInstaller
-    Inherits RoundedForm
+    Inherits FormNoptix
 
     'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()> _
@@ -26,22 +26,16 @@ Partial Class WingetInstaller
         Me.ComboBoxApps = New System.Windows.Forms.ComboBox()
         Me.TextBox1 = New System.Windows.Forms.TextBox()
         Me.ButtonExecute = New System.Windows.Forms.Button()
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(367, 10)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(334, 10)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(301, 10)
         '
         'ComboBoxApps
         '
@@ -73,22 +67,25 @@ Partial Class WingetInstaller
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(398, 302)
-        Me.Controls.Add(Me.ButtonExecute)
-        Me.Controls.Add(Me.TextBox1)
-        Me.Controls.Add(Me.ComboBoxApps)
+        Dim contentHost As New System.Windows.Forms.Panel()
+        contentHost.Name = "ContentHost"
+        contentHost.Size = Me.ClientSize
+        contentHost.Controls.Add(Me.ButtonExecute)
+        contentHost.Controls.Add(Me.TextBox1)
+        contentHost.Controls.Add(Me.ComboBoxApps)
         Me.ForeColor = System.Drawing.Color.DarkOrchid
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "WingetInstaller"
         Me.Text = "WingetInstaller"
-        Me.Controls.SetChildIndex(Me.PictureBoxClose, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMax, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
-        Me.Controls.SetChildIndex(Me.ComboBoxApps, 0)
-        Me.Controls.SetChildIndex(Me.TextBox1, 0)
-        Me.Controls.SetChildIndex(Me.ButtonExecute, 0)
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
+        contentHost.Controls.SetChildIndex(Me.ComboBoxApps, 0)
+        contentHost.Controls.SetChildIndex(Me.TextBox1, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonExecute, 0)
+        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
+        Me.ApplyBorderThickness()
+        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
+        Me.PanelBody.Controls.Add(contentHost)
+        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

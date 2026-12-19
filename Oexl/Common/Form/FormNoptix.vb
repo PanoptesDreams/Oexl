@@ -1,6 +1,105 @@
 ﻿Imports System.Drawing.Drawing2D
 
+Public Enum FormTitleStyle
+    None
+    Notch
+    Chonk
+End Enum
+
 Public Class FormNoptix
+
+    ' Keep normal bounds separate from maximized and minimized bounds.
+    Private transformTracking As Boolean
+    Private applyingTransform As Boolean
+    Private normalTransform As Rectangle
+    Private transformChanged As Boolean
+
+    Friend Function TryRestoreCustomTransform() As Boolean
+        If transformTracking AndAlso transformChanged Then
+            applyingTransform = True
+            Try
+                Bounds = FitToArea(normalTransform, Screen.FromRectangle(normalTransform).WorkingArea)
+            Finally
+                applyingTransform = False
+            End Try
+            Return True
+        End If
+
+        Dim key As String = Me.GetType().FullName
+        For Each entry As String In If(My.Settings.WindowTransforms, String.Empty).Split(ChrW(10))
+            Dim parts() As String = entry.Trim().Split("|"c)
+            If parts.Length <> 5 OrElse parts(0) <> key Then Continue For
+
+            Dim values(3) As Integer
+            Dim valid As Boolean = True
+            For i As Integer = 0 To 3
+                If Not Integer.TryParse(parts(i + 1), Global.System.Globalization.NumberStyles.Integer, Global.System.Globalization.CultureInfo.InvariantCulture, values(i)) Then valid = False
+            Next
+            If Not valid OrElse values(2) <= 0 OrElse values(3) <= 0 Then Continue For
+
+            applyingTransform = True
+            Try
+                Dim restored As New Rectangle(values(0), values(1), values(2), values(3))
+                Bounds = FitToArea(restored, Screen.FromRectangle(restored).WorkingArea)
+            Finally
+                applyingTransform = False
+            End Try
+            Return True
+        Next
+        Return False
+    End Function
+
+    Private Function FitToArea(boundsToFit As Rectangle, area As Rectangle) As Rectangle
+        Dim width As Integer = Math.Min(boundsToFit.Width, area.Width)
+        Dim height As Integer = Math.Min(boundsToFit.Height, area.Height)
+        Dim x As Integer = Math.Max(area.Left, Math.Min(boundsToFit.X, area.Right - width))
+        Dim y As Integer = Math.Max(area.Top, Math.Min(boundsToFit.Y, area.Bottom - height))
+        Return New Rectangle(x, y, width, height)
+    End Function
+
+    Friend Sub ConstrainToDisplay()
+        Bounds = FitToArea(Bounds, Screen.FromRectangle(Bounds).WorkingArea)
+    End Sub
+
+    Private Sub TrackTransform(sender As Object, e As EventArgs) Handles Me.LocationChanged, Me.SizeChanged
+        If Not transformTracking OrElse applyingTransform OrElse WindowState <> FormWindowState.Normal Then Return
+        If Bounds <> normalTransform Then
+            normalTransform = Bounds
+            transformChanged = True
+        End If
+    End Sub
+
+    Private Sub StartTransformTracking(sender As Object, e As EventArgs) Handles MyBase.Shown
+        normalTransform = Bounds
+        transformTracking = True
+    End Sub
+
+    Private Sub SaveTransform()
+        If Not transformChanged Then Return
+
+        Dim key As String = Me.GetType().FullName
+        Dim entries As New List(Of String)
+        For Each entry As String In If(My.Settings.WindowTransforms, String.Empty).Split(ChrW(10))
+            Dim line As String = entry.Trim()
+            If line.Length > 0 AndAlso Not line.StartsWith(key & "|", StringComparison.Ordinal) Then entries.Add(line)
+        Next
+        entries.Add(String.Format(Global.System.Globalization.CultureInfo.InvariantCulture, "{0}|{1}|{2}|{3}|{4}", key, normalTransform.X, normalTransform.Y, normalTransform.Width, normalTransform.Height))
+        My.Settings.WindowTransforms = String.Join(vbLf, entries)
+        Try
+            My.Settings.Save()
+            transformChanged = False
+        Catch ex As Exception
+            System.Diagnostics.Trace.TraceWarning("Could not save window bounds: " & ex.Message)
+        End Try
+    End Sub
+
+    Private Sub SaveTransformOnHide(sender As Object, e As EventArgs) Handles Me.VisibleChanged
+        If Not Visible Then SaveTransform()
+    End Sub
+
+    Private Sub SaveTransformOnClose(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
+        SaveTransform()
+    End Sub
 
     ' Notes
     ' • The default form size of 1880x1000 is semi-arbitrary and was chosen for two reasons:
@@ -13,6 +112,163 @@ Public Class FormNoptix
     Private BorderPath As New GraphicsPath()
     Private BorderColor As Color = BorderColorize(BackColor)
     Private BorderRadius As Integer = My.Settings.FormRadius
+    Private appliedBorderThickness As Integer
+    Private titleNotch As NotchedTitlePanel
+    Private currentTitleStyle As FormTitleStyle = FormTitleStyle.Notch
+
+    <System.ComponentModel.Category("Appearance"), System.ComponentModel.DefaultValue(FormTitleStyle.Notch)>
+    Public Property TitleStyle As FormTitleStyle
+        Get
+            Return currentTitleStyle
+        End Get
+        Set(value As FormTitleStyle)
+            If Not [Enum].IsDefined(GetType(FormTitleStyle), value) Then Throw New ArgumentOutOfRangeException(NameOf(value))
+            If currentTitleStyle = value Then Return
+            currentTitleStyle = value
+            LayoutTitleNotch()
+        End Set
+    End Property
+
+    Private Class NotchedTitlePanel
+        Inherits Panel
+
+        Public Property NotchColor As Color
+        Public Property SolidBar As Boolean
+
+        Public Sub New()
+            SetStyle(ControlStyles.UserPaint Or ControlStyles.AllPaintingInWmPaint Or ControlStyles.OptimizedDoubleBuffer Or ControlStyles.SupportsTransparentBackColor, True)
+            BackColor = Color.Transparent
+        End Sub
+
+        Protected Overrides Sub OnPaint(e As PaintEventArgs)
+            MyBase.OnPaint(e)
+            Dim w As Single = ClientSize.Width - 1
+            Dim h As Single = ClientSize.Height - 1
+            If w <= 0 OrElse h <= 0 Then Return
+            If SolidBar Then
+                Using brush As New SolidBrush(NotchColor)
+                    e.Graphics.FillRectangle(brush, ClientRectangle)
+                End Using
+                Return
+            End If
+            Dim s As Single = Math.Min(h / 2, w / 6)
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias
+            Using shape As New GraphicsPath()
+                shape.StartFigure()
+                shape.AddBezier(0, 0, s, 0, s, h, 2 * s, h)
+                shape.AddLine(2 * s, h, w - 2 * s, h)
+                shape.AddBezier(w - 2 * s, h, w - s, h, w - s, 0, w, 0)
+                shape.CloseFigure()
+                Using brush As New SolidBrush(NotchColor)
+                    e.Graphics.FillPath(brush, shape)
+                End Using
+            End Using
+        End Sub
+    End Class
+
+    Private Sub InitializeTitleNotch()
+        If titleNotch IsNot Nothing Then Return
+        titleNotch = New NotchedTitlePanel With {.NotchColor = BorderColorize(BackColor), .Cursor = Cursors.SizeAll}
+        PanelBody.Controls.Add(titleNotch)
+        titleNotch.Controls.Add(LabelFormTitle)
+        LabelFormTitle.AutoSize = False
+        LabelFormTitle.Dock = DockStyle.None
+        LabelFormTitle.BackColor = Color.Transparent
+        LabelFormTitle.AutoEllipsis = True
+        LabelFormTitle.TextAlign = ContentAlignment.MiddleCenter
+        LabelFormTitle.Cursor = Cursors.SizeAll
+        AddHandler titleNotch.MouseDown, AddressOf Form_MouseDown
+        AddHandler titleNotch.MouseMove, AddressOf Form_MouseMove
+        AddHandler titleNotch.MouseUp, AddressOf Form_MouseUp
+        AddHandler PanelBody.Resize, AddressOf LayoutFormHeader
+        AddHandler LabelFormTitle.TextChanged, AddressOf LayoutFormHeader
+        AddHandler LabelFormTitle.FontChanged, AddressOf LayoutFormHeader
+        For Each button As PictureBox In New PictureBox() {PictureBoxMinimize, PictureBoxMax, PictureBoxClose}
+            button.Anchor = AnchorStyles.Top Or AnchorStyles.Left
+        Next
+        LayoutFormHeader(Nothing, EventArgs.Empty)
+    End Sub
+
+    Private Sub LayoutFormHeader(sender As Object, e As EventArgs)
+        If PanelBody Is Nothing OrElse PictureBoxClose Is Nothing OrElse PictureBoxMax Is Nothing OrElse PictureBoxMinimize Is Nothing Then Return
+
+        Dim headerHeight As Integer = TextRenderer.MeasureText(LabelFormTitle.Text, LabelFormTitle.Font).Height + 10
+        Dim right As Integer = Math.Max(0, PanelBody.ClientSize.Width - 6)
+        For Each button As PictureBox In New PictureBox() {PictureBoxClose, PictureBoxMax, PictureBoxMinimize}
+            right -= button.Width
+            button.Location = New Point(Math.Max(0, right), Math.Max(0, (headerHeight - button.Height) \ 2))
+            right -= 6
+        Next
+
+        LayoutTitleNotch()
+    End Sub
+
+    Private Sub BringCaptionButtonsToFront()
+        PictureBoxMinimize.BringToFront()
+        PictureBoxMax.BringToFront()
+        PictureBoxClose.BringToFront()
+    End Sub
+    Private Sub LayoutTitleNotch()
+        If titleNotch Is Nothing Then Return
+        titleNotch.Visible = currentTitleStyle <> FormTitleStyle.None
+        If currentTitleStyle = FormTitleStyle.None Then
+            BringCaptionButtonsToFront()
+            Return
+        End If
+        Dim textSize As Size = TextRenderer.MeasureText(LabelFormTitle.Text, LabelFormTitle.Font)
+        Dim height As Integer = textSize.Height + 10
+        titleNotch.SolidBar = currentTitleStyle = FormTitleStyle.Chonk
+        If titleNotch.SolidBar Then
+            titleNotch.SetBounds(0, 0, PanelBody.ClientSize.Width, height)
+            LabelFormTitle.SetBounds(0, 0, titleNotch.Width, height - 3)
+            titleNotch.SendToBack()
+            titleNotch.Invalidate()
+            BringCaptionButtonsToFront()
+            Return
+        End If
+        Dim availableWidth As Integer = Math.Max(0, PictureBoxMinimize.Left - 6)
+        Dim width As Integer = Math.Min(availableWidth, textSize.Width + 4 * height)
+        Dim inset As Integer = Math.Min(height, width \ 3)
+        Dim left As Integer = Math.Min((PanelBody.ClientSize.Width - width) \ 2, availableWidth - width)
+        titleNotch.SetBounds(left, 0, width, height)
+        LabelFormTitle.SetBounds(inset, 0, Math.Max(0, width - 2 * inset), height - 3)
+        titleNotch.BringToFront()
+        BringCaptionButtonsToFront()
+        titleNotch.Invalidate()
+    End Sub
+
+    Friend Sub ApplyBorderThickness()
+        Dim thickness As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        If thickness = appliedBorderThickness OrElse PanelBody Is Nothing Then Return
+        appliedBorderThickness = thickness
+
+        Dim innerWidth As Integer = Math.Max(0, ClientSize.Width - 2 * thickness)
+        Dim sideHeight As Integer = Math.Max(0, ClientSize.Height - 2 * thickness)
+        SuspendLayout()
+        Try
+            For Each anchor As Panel In New Panel() {PanelAnchorTop, PanelAnchorBottom, PanelAnchorLeft, PanelAnchorRight, PanelAnchorTopLeft, PanelAnchorTopRight, PanelAnchorBottomLeft, PanelAnchorBottomRight}
+                anchor.AutoSize = False
+            Next
+            PanelAnchorTop.Padding = Padding.Empty
+            PanelAnchorTop.SetBounds(thickness, 0, innerWidth, thickness)
+            PanelAnchorTopLeft.SetBounds(0, 0, thickness, thickness)
+            PanelAnchorTopRight.SetBounds(ClientSize.Width - thickness, 0, thickness, thickness)
+            PanelAnchorLeft.SetBounds(0, thickness, thickness, sideHeight)
+            PanelAnchorRight.SetBounds(ClientSize.Width - thickness, thickness, thickness, sideHeight)
+            PanelAnchorBottomLeft.SetBounds(0, ClientSize.Height - thickness, thickness, thickness)
+            PanelAnchorBottomRight.SetBounds(ClientSize.Width - thickness, ClientSize.Height - thickness, thickness, thickness)
+            PanelAnchorBottom.SetBounds(thickness, ClientSize.Height - thickness, innerWidth, thickness)
+            PanelBody.SetBounds(thickness, thickness, innerWidth, sideHeight)
+        Finally
+            ResumeLayout(True)
+        End Try
+        LayoutFormHeader(Nothing, EventArgs.Empty)
+        Invalidate()
+    End Sub
+
+    Private Sub Form_Activated(sender As Object, e As EventArgs) Handles Me.Activated
+        ApplyBorderThickness()
+    End Sub
 
     ' Movement
     Private isDragging As Boolean = False
@@ -25,8 +281,14 @@ Public Class FormNoptix
     ' Form Loading event handler
     Private Sub RoundedForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
+        BackColor = My.Settings.OperatorColorPrimary
+        ForeColor = My.Settings.OperatorColorSecondary
+        UpdateEdgeColors()
+        ApplyBorderThickness()
+
         ' ToolStrip
         LabelFormTitle.Text = Text
+        InitializeTitleNotch()
         'PanelToolStrip.BackColor = My.Settings.OperatorColorPrimary
         'PanelToolStrip.ForeColor = My.Settings.OperatorColorSecondary
 
@@ -36,6 +298,21 @@ Public Class FormNoptix
 
         Icon = My.Resources.oexl_small
 
+    End Sub
+
+    Private Sub UpdateEdgeColors()
+        Dim edgeColor As Color = BorderColorize(BackColor)
+        For Each anchor As Panel In New Panel() {PanelAnchorTop, PanelAnchorBottom, PanelAnchorLeft, PanelAnchorRight, PanelAnchorTopLeft, PanelAnchorTopRight, PanelAnchorBottomLeft, PanelAnchorBottomRight}
+            If anchor IsNot Nothing Then anchor.BackColor = edgeColor
+        Next
+        If titleNotch IsNot Nothing Then
+            titleNotch.NotchColor = edgeColor
+            titleNotch.Invalidate()
+        End If
+    End Sub
+
+    Private Sub Form_BackColorChanged(sender As Object, e As EventArgs) Handles Me.BackColorChanged
+        UpdateEdgeColors()
     End Sub
 
 
@@ -113,49 +390,46 @@ Public Class FormNoptix
         BorderColor = BorderColorize(BackColor)
 
         ' Draw a custom border using Pen and predetermined Arc Paths in SetRoundEdges()
-        Dim pen1 As New Pen(BorderColor, 6)
-        e.Graphics.DrawPath(pen1, BorderPath)
+        Using pen1 As New Pen(BorderColor, Math.Max(1, appliedBorderThickness))
+            e.Graphics.DrawPath(pen1, BorderPath)
+        End Using
 
     End Sub
 
 #Region "Form Movement"
 
-    Private Sub Form_MouseDown(sender As Object, e As MouseEventArgs)  ' Move form on Left Mouse down
+    Private Sub Form_MouseDown(sender As Object, e As MouseEventArgs) Handles PanelBody.MouseDown, LabelFormTitle.MouseDown
+
+        If WindowState <> FormWindowState.Normal Then Return
 
         If e.Button = MouseButtons.Left Then
 
 
-            If WindowState = FormWindowState.Maximized Then
+            isDragging = True
 
-                WindowState = FormWindowState.Normal
-
-            Else
-
-                isDragging = True
-
-            End If
-
-            mouseOffset = New Point(-e.X, -e.Y)
+            Dim screenPoint As Point = DirectCast(sender, Control).PointToScreen(e.Location)
+            mouseOffset = New Point(Left - screenPoint.X, Top - screenPoint.Y)
 
         End If
 
     End Sub
 
-    Private Sub Form_MouseMove(sender As Object, e As MouseEventArgs)  ' Moves form
+    Private Sub Form_MouseMove(sender As Object, e As MouseEventArgs) Handles PanelBody.MouseMove, LabelFormTitle.MouseMove
 
-        If isDragging Then
+        If isDragging AndAlso WindowState = FormWindowState.Normal Then
 
             Dim mousePos As Point = MousePosition
 
             mousePos.Offset(mouseOffset.X, mouseOffset.Y)
 
-            Location = mousePos
+            Dim proposed As New Rectangle(mousePos, Size)
+            Bounds = FitToArea(proposed, Screen.FromPoint(MousePosition).WorkingArea)
 
         End If
 
     End Sub
 
-    Private Sub Form_MouseUp(sender As Object, e As MouseEventArgs)  ' Releases form on Left Mouse up
+    Private Sub Form_MouseUp(sender As Object, e As MouseEventArgs) Handles PanelBody.MouseUp, LabelFormTitle.MouseUp
 
         If e.Button = MouseButtons.Left Then
 
@@ -166,6 +440,111 @@ Public Class FormNoptix
 
         End If
 
+    End Sub
+
+#End Region
+
+#Region "Form Resizing"
+
+    <Flags>
+    Private Enum ResizeEdges
+        None = 0
+        Left = 1
+        Right = 2
+        Top = 4
+        Bottom = 8
+    End Enum
+
+    Private activeResizeEdges As ResizeEdges = ResizeEdges.None
+    Private resizeStartBounds As Rectangle
+    Private resizeStartCursor As Point
+    Private resizeArea As Rectangle
+    Private resizePanel As Panel
+    Private resizeFromMaximized As Boolean
+
+    Private Sub Anchor_MouseDown(sender As Object, e As MouseEventArgs) Handles PanelAnchorLeft.MouseDown, PanelAnchorRight.MouseDown, PanelAnchorTop.MouseDown, PanelAnchorBottom.MouseDown, PanelAnchorTopLeft.MouseDown, PanelAnchorTopRight.MouseDown, PanelAnchorBottomLeft.MouseDown, PanelAnchorBottomRight.MouseDown
+        If e.Button <> MouseButtons.Left OrElse WindowState = FormWindowState.Minimized Then Return
+
+        Dim edges As ResizeEdges = ResizeEdges.None
+        If sender Is PanelAnchorLeft OrElse sender Is PanelAnchorTopLeft OrElse sender Is PanelAnchorBottomLeft Then edges = edges Or ResizeEdges.Left
+        If sender Is PanelAnchorRight OrElse sender Is PanelAnchorTopRight OrElse sender Is PanelAnchorBottomRight Then edges = edges Or ResizeEdges.Right
+        If sender Is PanelAnchorTop OrElse sender Is PanelAnchorTopLeft OrElse sender Is PanelAnchorTopRight Then edges = edges Or ResizeEdges.Top
+        If sender Is PanelAnchorBottom OrElse sender Is PanelAnchorBottomLeft OrElse sender Is PanelAnchorBottomRight Then edges = edges Or ResizeEdges.Bottom
+
+        activeResizeEdges = edges
+        resizeFromMaximized = WindowState = FormWindowState.Maximized
+        resizeArea = Screen.FromRectangle(Bounds).WorkingArea
+        resizeStartBounds = If(resizeFromMaximized, resizeArea, Bounds)
+        resizeStartCursor = MousePosition
+        resizePanel = DirectCast(sender, Panel)
+        resizePanel.Capture = True
+    End Sub
+
+    Private Sub Anchor_MouseMove(sender As Object, e As MouseEventArgs) Handles PanelAnchorLeft.MouseMove, PanelAnchorRight.MouseMove, PanelAnchorTop.MouseMove, PanelAnchorBottom.MouseMove, PanelAnchorTopLeft.MouseMove, PanelAnchorTopRight.MouseMove, PanelAnchorBottomLeft.MouseMove, PanelAnchorBottomRight.MouseMove
+        If activeResizeEdges = ResizeEdges.None OrElse sender IsNot resizePanel Then Return
+
+        Dim deltaX As Integer = MousePosition.X - resizeStartCursor.X
+        Dim deltaY As Integer = MousePosition.Y - resizeStartCursor.Y
+
+        If resizeFromMaximized Then
+            Dim horizontal As Boolean = (activeResizeEdges And (ResizeEdges.Left Or ResizeEdges.Right)) <> ResizeEdges.None
+            Dim vertical As Boolean = (activeResizeEdges And (ResizeEdges.Top Or ResizeEdges.Bottom)) <> ResizeEdges.None
+            If Not ((horizontal AndAlso deltaX <> 0) OrElse (vertical AndAlso deltaY <> 0)) Then Return
+
+            ' Restore only when the user actually moves an edge.
+            Dim panel As Panel = resizePanel
+            Dim edges As ResizeEdges = activeResizeEdges
+            resizeFromMaximized = False
+            WindowState = FormWindowState.Normal
+            Bounds = resizeStartBounds
+            activeResizeEdges = edges
+            resizePanel = panel
+            panel.Capture = True
+        End If
+
+        Dim width As Integer = resizeStartBounds.Width
+        Dim height As Integer = resizeStartBounds.Height
+        Dim leftEdge As Boolean = (activeResizeEdges And ResizeEdges.Left) <> ResizeEdges.None
+        Dim topEdge As Boolean = (activeResizeEdges And ResizeEdges.Top) <> ResizeEdges.None
+
+        If leftEdge Then width -= deltaX
+        If (activeResizeEdges And ResizeEdges.Right) <> ResizeEdges.None Then width += deltaX
+        If topEdge Then height -= deltaY
+        If (activeResizeEdges And ResizeEdges.Bottom) <> ResizeEdges.None Then height += deltaY
+
+        Dim minWidth As Integer = Math.Max(BorderRadius, Math.Max(1, MinimumSize.Width))
+        Dim minHeight As Integer = Math.Max(BorderRadius, Math.Max(1, MinimumSize.Height))
+        width = Math.Max(minWidth, width)
+        height = Math.Max(minHeight, height)
+        If MaximumSize.Width > 0 Then width = Math.Min(width, MaximumSize.Width)
+        If MaximumSize.Height > 0 Then height = Math.Min(height, MaximumSize.Height)
+
+        If leftEdge Then width = Math.Min(width, resizeStartBounds.Right - resizeArea.Left)
+        If (activeResizeEdges And ResizeEdges.Right) <> ResizeEdges.None Then width = Math.Min(width, resizeArea.Right - resizeStartBounds.Left)
+        If topEdge Then height = Math.Min(height, resizeStartBounds.Bottom - resizeArea.Top)
+        If (activeResizeEdges And ResizeEdges.Bottom) <> ResizeEdges.None Then height = Math.Min(height, resizeArea.Bottom - resizeStartBounds.Top)
+
+        Dim x As Integer = If(leftEdge, resizeStartBounds.Right - width, resizeStartBounds.Left)
+        Dim y As Integer = If(topEdge, resizeStartBounds.Bottom - height, resizeStartBounds.Top)
+        Bounds = New Rectangle(x, y, width, height)
+    End Sub
+
+    Private Sub Anchor_MouseUp(sender As Object, e As MouseEventArgs) Handles PanelAnchorLeft.MouseUp, PanelAnchorRight.MouseUp, PanelAnchorTop.MouseUp, PanelAnchorBottom.MouseUp, PanelAnchorTopLeft.MouseUp, PanelAnchorTopRight.MouseUp, PanelAnchorBottomLeft.MouseUp, PanelAnchorBottomRight.MouseUp
+        If e.Button <> MouseButtons.Left OrElse sender IsNot resizePanel Then Return
+
+        Dim panel As Panel = resizePanel
+        activeResizeEdges = ResizeEdges.None
+        resizeFromMaximized = False
+        resizePanel = Nothing
+        panel.Capture = False
+    End Sub
+
+    Private Sub Anchor_MouseCaptureChanged(sender As Object, e As EventArgs) Handles PanelAnchorLeft.MouseCaptureChanged, PanelAnchorRight.MouseCaptureChanged, PanelAnchorTop.MouseCaptureChanged, PanelAnchorBottom.MouseCaptureChanged, PanelAnchorTopLeft.MouseCaptureChanged, PanelAnchorTopRight.MouseCaptureChanged, PanelAnchorBottomLeft.MouseCaptureChanged, PanelAnchorBottomRight.MouseCaptureChanged
+        If sender Is resizePanel AndAlso Not resizePanel.Capture Then
+            activeResizeEdges = ResizeEdges.None
+            resizeFromMaximized = False
+            resizePanel = Nothing
+        End If
     End Sub
 
 #End Region

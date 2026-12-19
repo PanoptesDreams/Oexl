@@ -1,6 +1,6 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class GBA
-    Inherits RoundedForm
+    Inherits FormNoptix
 
     'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()> _
@@ -24,22 +24,16 @@ Partial Class GBA
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(GBA))
         Me.ButtonTemplate = New Oexl.RoundedButton()
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(419, 10)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(386, 10)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(353, 10)
         '
         'ButtonTemplate
         '
@@ -57,18 +51,21 @@ Partial Class GBA
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(450, 222)
-        Me.Controls.Add(Me.ButtonTemplate)
+        Dim contentHost As New System.Windows.Forms.Panel()
+        contentHost.Name = "ContentHost"
+        contentHost.Size = Me.ClientSize
+        contentHost.Controls.Add(Me.ButtonTemplate)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "GBA"
         Me.Text = "GBA"
-        Me.Controls.SetChildIndex(Me.PictureBoxClose, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMax, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
-        Me.Controls.SetChildIndex(Me.ButtonTemplate, 0)
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
+        contentHost.Controls.SetChildIndex(Me.ButtonTemplate, 0)
+        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
+        Me.ApplyBorderThickness()
+        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
+        Me.PanelBody.Controls.Add(contentHost)
+        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
 
     End Sub

@@ -1,6 +1,6 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class Shortcuts
-    Inherits RoundedForm
+    Inherits FormNoptix
 
     'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()> _
@@ -29,29 +29,17 @@ Partial Class Shortcuts
         Me.ButtonRefreshList = New Oexl.RoundedButton()
         Me.ButtonDeleteShortcut = New Oexl.RoundedButton()
         Me.ListBoxShortcuts = New Oexl.HartListBox()
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBoxIcon, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(400, 13)
-        Me.PictureBoxClose.Margin = New System.Windows.Forms.Padding(4, 15, 14, 5)
-        Me.PictureBoxClose.Padding = New System.Windows.Forms.Padding(2)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(400, 51)
-        Me.PictureBoxMax.Margin = New System.Windows.Forms.Padding(4, 15, 14, 5)
-        Me.PictureBoxMax.Padding = New System.Windows.Forms.Padding(2)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(400, 89)
-        Me.PictureBoxMinimize.Margin = New System.Windows.Forms.Padding(4, 15, 14, 5)
-        Me.PictureBoxMinimize.Padding = New System.Windows.Forms.Padding(2)
         '
         'ButtonGo
         '
@@ -133,31 +121,34 @@ Partial Class Shortcuts
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(434, 741)
-        Me.Controls.Add(Me.ListBoxShortcuts)
-        Me.Controls.Add(Me.ButtonDeleteShortcut)
-        Me.Controls.Add(Me.ButtonRefreshList)
-        Me.Controls.Add(Me.ButtonEditShortcut)
-        Me.Controls.Add(Me.PictureBoxIcon)
-        Me.Controls.Add(Me.ButtonGo)
+        Dim contentHost As New System.Windows.Forms.Panel()
+        contentHost.Name = "ContentHost"
+        contentHost.Size = Me.ClientSize
+        contentHost.Controls.Add(Me.ListBoxShortcuts)
+        contentHost.Controls.Add(Me.ButtonDeleteShortcut)
+        contentHost.Controls.Add(Me.ButtonRefreshList)
+        contentHost.Controls.Add(Me.ButtonEditShortcut)
+        contentHost.Controls.Add(Me.PictureBoxIcon)
+        contentHost.Controls.Add(Me.ButtonGo)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(6, 8, 6, 8)
         Me.Name = "Shortcuts"
         Me.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Text = "Shortcuts"
-        Me.Controls.SetChildIndex(Me.ButtonGo, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxIcon, 0)
-        Me.Controls.SetChildIndex(Me.ButtonEditShortcut, 0)
-        Me.Controls.SetChildIndex(Me.ButtonRefreshList, 0)
-        Me.Controls.SetChildIndex(Me.ButtonDeleteShortcut, 0)
-        Me.Controls.SetChildIndex(Me.ListBoxShortcuts, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxClose, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMax, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
+        contentHost.Controls.SetChildIndex(Me.ButtonGo, 0)
+        contentHost.Controls.SetChildIndex(Me.PictureBoxIcon, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonEditShortcut, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonRefreshList, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonDeleteShortcut, 0)
+        contentHost.Controls.SetChildIndex(Me.ListBoxShortcuts, 0)
         CType(Me.PictureBoxIcon, System.ComponentModel.ISupportInitialize).EndInit()
+        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
+        Me.ApplyBorderThickness()
+        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
+        Me.PanelBody.Controls.Add(contentHost)
+        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
 
     End Sub

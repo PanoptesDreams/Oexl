@@ -1,6 +1,6 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class Music
-    Inherits RoundedForm
+    Inherits FormNoptix
 
     'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()> _
@@ -28,29 +28,17 @@ Partial Class Music
         Me.Button1 = New Oexl.RoundedButton()
         Me.ButtonRefresh = New Oexl.RoundedButton()
         Me.RoundedButton1 = New Oexl.RoundedButton()
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.MediaPlayer1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(447, 23)
-        Me.PictureBoxClose.Margin = New System.Windows.Forms.Padding(4, 14, 14, 5)
-        Me.PictureBoxClose.Padding = New System.Windows.Forms.Padding(2)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(447, 60)
-        Me.PictureBoxMax.Margin = New System.Windows.Forms.Padding(4, 14, 14, 5)
-        Me.PictureBoxMax.Padding = New System.Windows.Forms.Padding(2)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(447, 96)
-        Me.PictureBoxMinimize.Margin = New System.Windows.Forms.Padding(4, 14, 14, 5)
-        Me.PictureBoxMinimize.Padding = New System.Windows.Forms.Padding(2)
         '
         'MediaPlayer1
         '
@@ -110,29 +98,32 @@ Partial Class Music
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(478, 541)
-        Me.Controls.Add(Me.RoundedButton1)
-        Me.Controls.Add(Me.ButtonRefresh)
-        Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.ListBoxMusic)
-        Me.Controls.Add(Me.MediaPlayer1)
+        Dim contentHost As New System.Windows.Forms.Panel()
+        contentHost.Name = "ContentHost"
+        contentHost.Size = Me.ClientSize
+        contentHost.Controls.Add(Me.RoundedButton1)
+        contentHost.Controls.Add(Me.ButtonRefresh)
+        contentHost.Controls.Add(Me.Button1)
+        contentHost.Controls.Add(Me.ListBoxMusic)
+        contentHost.Controls.Add(Me.MediaPlayer1)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(6, 8, 6, 8)
         Me.Name = "Music"
         Me.Padding = New System.Windows.Forms.Padding(20)
         Me.Text = "Music"
-        Me.Controls.SetChildIndex(Me.PictureBoxClose, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMax, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
-        Me.Controls.SetChildIndex(Me.MediaPlayer1, 0)
-        Me.Controls.SetChildIndex(Me.ListBoxMusic, 0)
-        Me.Controls.SetChildIndex(Me.Button1, 0)
-        Me.Controls.SetChildIndex(Me.ButtonRefresh, 0)
-        Me.Controls.SetChildIndex(Me.RoundedButton1, 0)
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
+        contentHost.Controls.SetChildIndex(Me.MediaPlayer1, 0)
+        contentHost.Controls.SetChildIndex(Me.ListBoxMusic, 0)
+        contentHost.Controls.SetChildIndex(Me.Button1, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonRefresh, 0)
+        contentHost.Controls.SetChildIndex(Me.RoundedButton1, 0)
         CType(Me.MediaPlayer1, System.ComponentModel.ISupportInitialize).EndInit()
+        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
+        Me.ApplyBorderThickness()
+        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
+        Me.PanelBody.Controls.Add(contentHost)
+        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
 
     End Sub

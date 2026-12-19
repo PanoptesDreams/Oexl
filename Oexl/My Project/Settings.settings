@@ -14,8 +14,8 @@
     <Setting Name="OperatorRoot" Type="System.String" Scope="User">
       <Value Profile="(Default)">O:</Value>
     </Setting>
-    <Setting Name="OperatorName" Type="System.String" Scope="User">
-      <Value Profile="(Default)">Hewe</Value>
+    <Setting Name="OperatorName" Roaming="true" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Adam</Value>
     </Setting>
     <Setting Name="SystemMood" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
@@ -50,6 +50,9 @@
     <Setting Name="FormRadius" Type="System.Decimal" Scope="User">
       <Value Profile="(Default)">20</Value>
     </Setting>
+    <Setting Name="FormBorderThickness" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">6</Value>
+    </Setting>
     <Setting Name="DestructiveWarning" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
@@ -69,6 +72,9 @@
       <Value Profile="(Default)" />
     </Setting>
     <Setting Name="ReplicationRemoteBranch" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="WindowTransforms" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
   </Settings>

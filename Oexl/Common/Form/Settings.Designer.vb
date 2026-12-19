@@ -1,6 +1,6 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class Settings
-    Inherits RoundedForm
+    Inherits FormNoptix
 
     'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()> _
@@ -51,9 +51,6 @@ Partial Class Settings
         Me.NumUpDownFormCornerRadius = New System.Windows.Forms.NumericUpDown()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.PicRestartApp = New System.Windows.Forms.PictureBox()
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.PanelSettingsOperatorPictureChange.SuspendLayout()
         CType(Me.PictureBoxSettingsOperatorAvatar, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
@@ -65,15 +62,12 @@ Partial Class Settings
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(1116, 3)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(1116, 24)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(1116, 45)
         '
         'LabelSettingTheme
         '
@@ -460,22 +454,19 @@ Partial Class Settings
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1137, 534)
-        Me.Controls.Add(Me.Panel3)
-        Me.Controls.Add(Me.Panel2)
-        Me.Controls.Add(Me.Panel1)
+        Dim contentHost As New System.Windows.Forms.Panel()
+        contentHost.Name = "ContentHost"
+        contentHost.Size = Me.ClientSize
+        contentHost.Controls.Add(Me.Panel3)
+        contentHost.Controls.Add(Me.Panel2)
+        contentHost.Controls.Add(Me.Panel1)
         Me.ForeColor = System.Drawing.Color.DarkOrchid
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "Settings"
         Me.Text = "Settings"
-        Me.Controls.SetChildIndex(Me.Panel1, 0)
-        Me.Controls.SetChildIndex(Me.Panel2, 0)
-        Me.Controls.SetChildIndex(Me.Panel3, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxClose, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMax, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
+        contentHost.Controls.SetChildIndex(Me.Panel1, 0)
+        contentHost.Controls.SetChildIndex(Me.Panel2, 0)
+        contentHost.Controls.SetChildIndex(Me.Panel3, 0)
         Me.PanelSettingsOperatorPictureChange.ResumeLayout(False)
         CType(Me.PictureBoxSettingsOperatorAvatar, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
@@ -485,6 +476,12 @@ Partial Class Settings
         CType(Me.NumUpDownFormCornerRadius, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel3.ResumeLayout(False)
         CType(Me.PicRestartApp, System.ComponentModel.ISupportInitialize).EndInit()
+        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
+        Me.ApplyBorderThickness()
+        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
+        Me.PanelBody.Controls.Add(contentHost)
+        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
 
     End Sub

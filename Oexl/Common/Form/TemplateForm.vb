@@ -1,9 +1,9 @@
-﻿Public Class TemplateForm
+Public Class TemplateForm
 
     ' This is the Template Form
     ' It has everything you SHOULD be doing to properly initialize and handle a rounded form
     ' Most handling is done in the RoundedForm, so if you want sweeping changes, go there
-    ' This is for tweaking each unique butterfly
+    ' Add form-specific controls to PanelBody or a docked content panel.
 
     ' Do not directly copy the file, individually copy parts you need.
 

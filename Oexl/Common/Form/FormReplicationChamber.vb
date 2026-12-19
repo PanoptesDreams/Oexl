@@ -8,8 +8,9 @@ Imports System.Threading.Tasks
 Imports System.Xml.Linq
 
 Public Class FormReplicationChamber
-    Inherits RoundedForm
+    Inherits FormNoptix
 
+    Private ReadOnly contentHost As New Panel()
     Private ReadOnly SourcePathBox As New TextBox()
     Private ReadOnly RemoteUrlBox As New TextBox()
     Private ReadOnly RemoteBranchBox As New TextBox()
@@ -28,7 +29,13 @@ Public Class FormReplicationChamber
 
     Public Sub New()
         Text = "Replication Chamber"
-        ClientSize = New Size(900, 640)
+        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        ClientSize = New Size(900 + 2 * border, 640 + 40 + 2 * border)
+        ApplyBorderThickness()
+        PanelBody.Padding = New Padding(0, 40, 0, 0)
+        contentHost.Size = New Size(900, 640)
+        PanelBody.Controls.Add(contentHost)
+        contentHost.Dock = DockStyle.Fill
         MinimumSize = New Size(760, 590)
 
         Dim heading As New Label With {
@@ -37,75 +44,75 @@ Public Class FormReplicationChamber
             .Location = New Point(30, 35),
             .Text = "Build your local Oexl copy"
         }
-        Controls.Add(heading)
+        contentHost.Controls.Add(heading)
 
         Dim description As New Label With {
             .AutoSize = True,
             .Location = New Point(32, 72),
             .Text = "Choose a local checkout or a remote repository, then build with your current settings."
         }
-        Controls.Add(description)
+        contentHost.Controls.Add(description)
 
-        Controls.Add(CreateFieldLabel("Source type", 32, 110))
+        contentHost.Controls.Add(CreateFieldLabel("Source type", 32, 110))
         SourceTypeBox.DropDownStyle = ComboBoxStyle.DropDownList
         SourceTypeBox.Items.AddRange(New Object() {"Local", "Remote"})
         SourceTypeBox.Location = New Point(32, 134)
         SourceTypeBox.Size = New Size(190, 28)
         AddHandler SourceTypeBox.SelectedIndexChanged, AddressOf SourceType_Changed
-        Controls.Add(SourceTypeBox)
+        contentHost.Controls.Add(SourceTypeBox)
 
         RemoteBranchLabel.AutoSize = True
         RemoteBranchLabel.Location = New Point(270, 110)
         RemoteBranchLabel.Text = "Branch or tag (optional)"
-        Controls.Add(RemoteBranchLabel)
+        contentHost.Controls.Add(RemoteBranchLabel)
         RemoteBranchBox.Location = New Point(270, 134)
         RemoteBranchBox.Size = New Size(300, 27)
-        Controls.Add(RemoteBranchBox)
+        contentHost.Controls.Add(RemoteBranchBox)
 
         SourceLocationLabel.AutoSize = True
         SourceLocationLabel.Location = New Point(32, 181)
-        Controls.Add(SourceLocationLabel)
+        contentHost.Controls.Add(SourceLocationLabel)
         SourcePathBox.Location = New Point(32, 205)
         SourcePathBox.Size = New Size(735, 27)
         SourcePathBox.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-        Controls.Add(SourcePathBox)
+        contentHost.Controls.Add(SourcePathBox)
 
         RemoteUrlBox.Location = New Point(32, 205)
         RemoteUrlBox.Size = New Size(835, 27)
         RemoteUrlBox.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-        Controls.Add(RemoteUrlBox)
+        contentHost.Controls.Add(RemoteUrlBox)
 
         SourceBrowseButton.Text = "Browse…"
         SourceBrowseButton.Location = New Point(777, 203)
         SourceBrowseButton.Size = New Size(90, 31)
         SourceBrowseButton.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         AddHandler SourceBrowseButton.Click, AddressOf BrowseSource_Click
-        Controls.Add(SourceBrowseButton)
+        contentHost.Controls.Add(SourceBrowseButton)
 
-        Controls.Add(CreateFieldLabel("Local replica output folder", 32, 254))
+        contentHost.Controls.Add(CreateFieldLabel("Local replica output folder", 32, 254))
         OutputRootBox.Location = New Point(32, 278)
         OutputRootBox.Size = New Size(735, 27)
         OutputRootBox.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-        Controls.Add(OutputRootBox)
+        contentHost.Controls.Add(OutputRootBox)
 
         Dim outputBrowseButton = CreateButton("Browse…", New Point(777, 276), New Size(90, 31))
         outputBrowseButton.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         AddHandler outputBrowseButton.Click, AddressOf BrowseOutput_Click
-        Controls.Add(outputBrowseButton)
+        contentHost.Controls.Add(outputBrowseButton)
 
-        Controls.Add(CreateFieldLabel("Build configuration", 32, 327))
+        contentHost.Controls.Add(CreateFieldLabel("Build configuration", 32, 327))
         ConfigurationBox.DropDownStyle = ComboBoxStyle.DropDownList
         ConfigurationBox.Items.AddRange(New Object() {"Release", "Debug"})
         ConfigurationBox.Location = New Point(32, 351)
         ConfigurationBox.Size = New Size(190, 28)
-        Controls.Add(ConfigurationBox)
+        contentHost.Controls.Add(ConfigurationBox)
 
         BuildButton.Text = "Build replica"
         BuildButton.Location = New Point(684, 341)
         BuildButton.Size = New Size(183, 42)
         BuildButton.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         AddHandler BuildButton.Click, AddressOf BuildButton_Click
-        Controls.Add(BuildButton)
+        contentHost.Controls.Add(BuildButton)
 
         OpenOutputButton.Text = "Open last build"
         OpenOutputButton.Location = New Point(488, 341)
@@ -113,14 +120,14 @@ Public Class FormReplicationChamber
         OpenOutputButton.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         OpenOutputButton.Enabled = False
         AddHandler OpenOutputButton.Click, AddressOf OpenOutputButton_Click
-        Controls.Add(OpenOutputButton)
+        contentHost.Controls.Add(OpenOutputButton)
 
         StatusLabel.AutoSize = False
         StatusLabel.Location = New Point(32, 398)
         StatusLabel.Size = New Size(835, 24)
         StatusLabel.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
         StatusLabel.Text = "Ready to build."
-        Controls.Add(StatusLabel)
+        contentHost.Controls.Add(StatusLabel)
 
         BuildLog.Location = New Point(32, 428)
         BuildLog.Size = New Size(835, 175)
@@ -129,7 +136,7 @@ Public Class FormReplicationChamber
         BuildLog.ReadOnly = True
         BuildLog.ScrollBars = ScrollBars.Vertical
         BuildLog.WordWrap = False
-        Controls.Add(BuildLog)
+        contentHost.Controls.Add(BuildLog)
 
         LoadSavedSettings()
     End Sub
@@ -138,7 +145,7 @@ Public Class FormReplicationChamber
         UpdateMode = True
         HideOnClose = False
         Text = "Oexl Update"
-        For Each control As Control In Controls
+        For Each control As Control In contentHost.Controls
             If TypeOf control Is Label AndAlso control.Text = "Build your local Oexl copy" Then control.Text = "Build the latest Oexl source"
             If TypeOf control Is Label AndAlso control.Text.StartsWith("Choose a local checkout") Then control.Text = "Build the official source into a separate copy, then launch it." 
         Next

@@ -1,6 +1,6 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class AlcoholCalulator
-    Inherits RoundedForm
+    Inherits FormNoptix
 
     'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()> _
@@ -29,22 +29,16 @@ Partial Class AlcoholCalulator
         Me.Label1 = New System.Windows.Forms.Label()
         Me.LabelDrinks = New System.Windows.Forms.Label()
         Me.LabelError = New System.Windows.Forms.Label()
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(469, 3)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(469, 27)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(469, 51)
         '
         'TextBoxVolume
         '
@@ -100,28 +94,31 @@ Partial Class AlcoholCalulator
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(493, 175)
-        Me.Controls.Add(Me.LabelError)
-        Me.Controls.Add(Me.LabelDrinks)
-        Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.LabelVolume)
-        Me.Controls.Add(Me.TextBoxPercentage)
-        Me.Controls.Add(Me.TextBoxVolume)
+        Dim contentHost As New System.Windows.Forms.Panel()
+        contentHost.Name = "ContentHost"
+        contentHost.Size = Me.ClientSize
+        contentHost.Controls.Add(Me.LabelError)
+        contentHost.Controls.Add(Me.LabelDrinks)
+        contentHost.Controls.Add(Me.Label1)
+        contentHost.Controls.Add(Me.LabelVolume)
+        contentHost.Controls.Add(Me.TextBoxPercentage)
+        contentHost.Controls.Add(Me.TextBoxVolume)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "AlcoholCalulator"
         Me.Text = "AlcoholCalulator"
-        Me.Controls.SetChildIndex(Me.PictureBoxClose, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMax, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
-        Me.Controls.SetChildIndex(Me.TextBoxVolume, 0)
-        Me.Controls.SetChildIndex(Me.TextBoxPercentage, 0)
-        Me.Controls.SetChildIndex(Me.LabelVolume, 0)
-        Me.Controls.SetChildIndex(Me.Label1, 0)
-        Me.Controls.SetChildIndex(Me.LabelDrinks, 0)
-        Me.Controls.SetChildIndex(Me.LabelError, 0)
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
+        contentHost.Controls.SetChildIndex(Me.TextBoxVolume, 0)
+        contentHost.Controls.SetChildIndex(Me.TextBoxPercentage, 0)
+        contentHost.Controls.SetChildIndex(Me.LabelVolume, 0)
+        contentHost.Controls.SetChildIndex(Me.Label1, 0)
+        contentHost.Controls.SetChildIndex(Me.LabelDrinks, 0)
+        contentHost.Controls.SetChildIndex(Me.LabelError, 0)
+        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
+        Me.ApplyBorderThickness()
+        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
+        Me.PanelBody.Controls.Add(contentHost)
+        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

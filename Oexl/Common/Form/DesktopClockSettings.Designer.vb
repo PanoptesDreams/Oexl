@@ -1,6 +1,6 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class DesktopClockSettings
-    Inherits RoundedForm
+    Inherits FormNoptix
 
     'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()> _
@@ -30,30 +30,16 @@ Partial Class DesktopClockSettings
         Me.CheckBoxSeconds = New System.Windows.Forms.CheckBox()
         Me.ComboBoxUTC = New System.Windows.Forms.ComboBox()
         Me.ComboBoxFormat = New System.Windows.Forms.ComboBox()
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(412, 11)
-        Me.PictureBoxClose.Margin = New System.Windows.Forms.Padding(4, 14, 14, 5)
-        Me.PictureBoxClose.Padding = New System.Windows.Forms.Padding(2, 2, 2, 2)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Enabled = False
-        Me.PictureBoxMax.Location = New System.Drawing.Point(412, 48)
-        Me.PictureBoxMax.Margin = New System.Windows.Forms.Padding(4, 14, 14, 5)
-        Me.PictureBoxMax.Padding = New System.Windows.Forms.Padding(2, 2, 2, 2)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Enabled = False
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(412, 84)
-        Me.PictureBoxMinimize.Margin = New System.Windows.Forms.Padding(4, 14, 14, 5)
-        Me.PictureBoxMinimize.Padding = New System.Windows.Forms.Padding(2, 2, 2, 2)
         '
         'LabelClockLabelLabel
         '
@@ -124,32 +110,35 @@ Partial Class DesktopClockSettings
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(445, 129)
-        Me.Controls.Add(Me.LabelClockLabelLabel)
-        Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.LabelTimeZone)
-        Me.Controls.Add(Me.TextBoxClockLabel)
-        Me.Controls.Add(Me.CheckBoxSeconds)
-        Me.Controls.Add(Me.ComboBoxUTC)
-        Me.Controls.Add(Me.ComboBoxFormat)
+        Dim contentHost As New System.Windows.Forms.Panel()
+        contentHost.Name = "ContentHost"
+        contentHost.Size = Me.ClientSize
+        contentHost.Controls.Add(Me.LabelClockLabelLabel)
+        contentHost.Controls.Add(Me.Label1)
+        contentHost.Controls.Add(Me.LabelTimeZone)
+        contentHost.Controls.Add(Me.TextBoxClockLabel)
+        contentHost.Controls.Add(Me.CheckBoxSeconds)
+        contentHost.Controls.Add(Me.ComboBoxUTC)
+        contentHost.Controls.Add(Me.ComboBoxFormat)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(6, 8, 6, 8)
         Me.Name = "DesktopClockSettings"
         Me.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Text = "DesktopClockSettings"
-        Me.Controls.SetChildIndex(Me.PictureBoxClose, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMax, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
-        Me.Controls.SetChildIndex(Me.ComboBoxFormat, 0)
-        Me.Controls.SetChildIndex(Me.ComboBoxUTC, 0)
-        Me.Controls.SetChildIndex(Me.CheckBoxSeconds, 0)
-        Me.Controls.SetChildIndex(Me.TextBoxClockLabel, 0)
-        Me.Controls.SetChildIndex(Me.LabelTimeZone, 0)
-        Me.Controls.SetChildIndex(Me.Label1, 0)
-        Me.Controls.SetChildIndex(Me.LabelClockLabelLabel, 0)
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
+        contentHost.Controls.SetChildIndex(Me.ComboBoxFormat, 0)
+        contentHost.Controls.SetChildIndex(Me.ComboBoxUTC, 0)
+        contentHost.Controls.SetChildIndex(Me.CheckBoxSeconds, 0)
+        contentHost.Controls.SetChildIndex(Me.TextBoxClockLabel, 0)
+        contentHost.Controls.SetChildIndex(Me.LabelTimeZone, 0)
+        contentHost.Controls.SetChildIndex(Me.Label1, 0)
+        contentHost.Controls.SetChildIndex(Me.LabelClockLabelLabel, 0)
+        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
+        Me.ApplyBorderThickness()
+        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
+        Me.PanelBody.Controls.Add(contentHost)
+        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

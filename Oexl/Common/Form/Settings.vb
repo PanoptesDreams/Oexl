@@ -10,11 +10,47 @@
     Public OexlAMILOADED As String = My.Settings.Loaded
     Public OexlFormCornerRadius As Decimal = My.Settings.FormRadius
 
+    Private ReadOnly borderThicknessInput As New NumericUpDown()
+
 
     Private Sub Settings_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         PopulateSettings()
+        AddBorderThicknessSetting()
 
+    End Sub
+
+    Private Sub AddBorderThicknessSetting()
+        Dim caption As New Label With {
+            .Text = "Form Border Thickness", .AutoSize = True,
+            .Padding = New Padding(3), .Location = New Point(97, 375),
+            .TextAlign = ContentAlignment.MiddleLeft
+        }
+        Dim nameLabel As New Label With {
+            .Text = "FormBorderThickness", .AutoSize = True,
+            .Padding = New Padding(3), .Location = New Point(150, 375),
+            .TextAlign = ContentAlignment.MiddleRight
+        }
+        borderThicknessInput.Minimum = 1
+        borderThicknessInput.Maximum = 30
+        borderThicknessInput.Location = New Point(14, 375)
+        borderThicknessInput.Size = New Size(77, 26)
+        borderThicknessInput.TextAlign = HorizontalAlignment.Center
+        borderThicknessInput.Value = Math.Max(borderThicknessInput.Minimum, Math.Min(borderThicknessInput.Maximum, My.Settings.FormBorderThickness))
+        Panel1.Controls.Add(nameLabel)
+        Panel2.Controls.Add(caption)
+        Panel2.Controls.Add(borderThicknessInput)
+        AddHandler borderThicknessInput.ValueChanged, AddressOf BorderThicknessChanged
+    End Sub
+
+    Private Sub BorderThicknessChanged(sender As Object, e As EventArgs)
+        My.Settings.FormBorderThickness = borderThicknessInput.Value
+        ASave()
+        For Each window As Form In Application.OpenForms
+            Dim noptix As FormNoptix = TryCast(window, FormNoptix)
+            If noptix IsNot Nothing Then noptix.ApplyBorderThickness()
+            window.Invalidate()
+        Next
     End Sub
 
     ' Writes settings values to labels

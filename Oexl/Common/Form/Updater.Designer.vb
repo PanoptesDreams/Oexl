@@ -1,6 +1,6 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class Updater
-    Inherits RoundedForm
+    Inherits FormNoptix
 
     'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()> _
@@ -27,22 +27,16 @@ Partial Class Updater
         Me.LabelVersionAlert = New System.Windows.Forms.Label()
         Me.LabelWebVersion = New System.Windows.Forms.Label()
         Me.ButtonFetchUpdate = New Oexl.RoundedButton()
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(669, 3)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(669, 27)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(669, 51)
         '
         'LabelCurrentVersion
         '
@@ -86,24 +80,27 @@ Partial Class Updater
         Me.AutoScaleDimensions = New System.Drawing.SizeF(10.0!, 22.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(693, 197)
-        Me.Controls.Add(Me.LabelWebVersion)
-        Me.Controls.Add(Me.LabelVersionAlert)
-        Me.Controls.Add(Me.LabelCurrentVersion)
-        Me.Controls.Add(Me.ButtonFetchUpdate)
+        Dim contentHost As New System.Windows.Forms.Panel()
+        contentHost.Name = "ContentHost"
+        contentHost.Size = Me.ClientSize
+        contentHost.Controls.Add(Me.LabelWebVersion)
+        contentHost.Controls.Add(Me.LabelVersionAlert)
+        contentHost.Controls.Add(Me.LabelCurrentVersion)
+        contentHost.Controls.Add(Me.ButtonFetchUpdate)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "Updater"
         Me.Text = "Updater"
-        Me.Controls.SetChildIndex(Me.ButtonFetchUpdate, 0)
-        Me.Controls.SetChildIndex(Me.LabelCurrentVersion, 0)
-        Me.Controls.SetChildIndex(Me.LabelVersionAlert, 0)
-        Me.Controls.SetChildIndex(Me.LabelWebVersion, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxClose, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMax, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
+        contentHost.Controls.SetChildIndex(Me.ButtonFetchUpdate, 0)
+        contentHost.Controls.SetChildIndex(Me.LabelCurrentVersion, 0)
+        contentHost.Controls.SetChildIndex(Me.LabelVersionAlert, 0)
+        contentHost.Controls.SetChildIndex(Me.LabelWebVersion, 0)
+        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
+        Me.ApplyBorderThickness()
+        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
+        Me.PanelBody.Controls.Add(contentHost)
+        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

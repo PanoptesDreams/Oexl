@@ -1,6 +1,6 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class DiagnosticPanel
-    Inherits System.Windows.Forms.Form
+    Inherits FormNoptix
 
     'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()> _
@@ -95,15 +95,23 @@ Partial Class DiagnosticPanel
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(499, 215)
-        Me.Controls.Add(Me.LabelDiagnosticHeightResult)
-        Me.Controls.Add(Me.LabelDiagnosticWidthResult)
-        Me.Controls.Add(Me.LabelDiagnosticPositionResult)
-        Me.Controls.Add(Me.LabelDiagnosticHeight)
-        Me.Controls.Add(Me.LabelDiagnosticWidth)
-        Me.Controls.Add(Me.LabelDiagnosticPosition)
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow
+        Dim contentHost As New System.Windows.Forms.Panel()
+        contentHost.Name = "ContentHost"
+        contentHost.Size = Me.ClientSize
+        contentHost.Controls.Add(Me.LabelDiagnosticHeightResult)
+        contentHost.Controls.Add(Me.LabelDiagnosticWidthResult)
+        contentHost.Controls.Add(Me.LabelDiagnosticPositionResult)
+        contentHost.Controls.Add(Me.LabelDiagnosticHeight)
+        contentHost.Controls.Add(Me.LabelDiagnosticWidth)
+        contentHost.Controls.Add(Me.LabelDiagnosticPosition)
         Me.Name = "DiagnosticPanel"
         Me.Text = "DiagnosticPanel"
+        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
+        Me.ApplyBorderThickness()
+        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
+        Me.PanelBody.Controls.Add(contentHost)
+        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

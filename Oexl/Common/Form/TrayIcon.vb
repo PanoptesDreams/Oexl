@@ -75,7 +75,7 @@ Public Class TrayIcon
 
     Private Sub TrayMenuToolbox_Click(sender As Object, e As EventArgs) Handles TrayMenuToolbox.Click
 
-        Summon(Toolbox)
+        Summon(FormToolbox)
 
     End Sub
 

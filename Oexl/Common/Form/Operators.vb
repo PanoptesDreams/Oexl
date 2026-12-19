@@ -38,7 +38,7 @@ Public Class Operators
 
                     folderName = StrConv(folderName, VbStrConv.ProperCase)
 
-                    If folderName = My.Settings.OperatorDefaultProfile Then
+                    If String.Equals(folderName, My.Settings.OperatorDefaultProfile, StringComparison.OrdinalIgnoreCase) Then
                         folderName = folderName & " (Default Profile)"
                     End If
 
@@ -99,6 +99,10 @@ Public Class Operators
 
         Dim listBox As CheckedListBox = DirectCast(sender, CheckedListBox)
         Dim selectedIndex As Integer = listBox.SelectedIndex
+        If selectedIndex < 0 Then
+            SelectedOperator = Nothing
+            Return
+        End If
 
         ' Uncheck all other items
         For i As Integer = 0 To listBox.Items.Count - 1
@@ -130,11 +134,14 @@ Public Class Operators
 
     Private Sub ButtonSelectOperator_Click(sender As Object, e As EventArgs) Handles ButtonSelectOperator.Click
 
+        If String.IsNullOrEmpty(SelectedOperator) Then Return
+
         ActivateOperator()
 
-        Summon(Launcher)
-
-        Application.Restart()
+        Dim restartInfo As New System.Diagnostics.ProcessStartInfo(Application.ExecutablePath)
+        restartInfo.Arguments = "--operator " & ChrW(34) & My.Settings.OperatorName & ChrW(34)
+        System.Diagnostics.Process.Start(restartInfo)
+        Application.Exit()
 
     End Sub
 
@@ -148,6 +155,7 @@ Public Class Operators
         End If
 
         My.Settings.OperatorName = SelectedOperator
+        ASave()
 
         SelectedOperator = StrConv(SelectedOperator, VbStrConv.ProperCase)
 
@@ -173,12 +181,15 @@ Public Class Operators
 
     Private Sub ButtonSetDefaultOperator_Click(sender As Object, e As EventArgs) Handles ButtonSetDefaultOperator.Click
 
+        If CheckedListBoxOperators.SelectedItem Is Nothing Then Return
+
         If SelectedOperator.EndsWith(" (Default Profile)") Then
             MsgBox("Profile is already set to default")
             Return
         End If
 
         My.Settings.OperatorDefaultProfile = CheckedListBoxOperators.SelectedItem.ToString
+        ASave()
 
         PopulateList()
 
@@ -187,6 +198,7 @@ Public Class Operators
     Private Sub ButtonClearDefaultOperator_Click(sender As Object, e As EventArgs) Handles ButtonClearDefaultOperator.Click
 
         My.Settings.OperatorDefaultProfile = ""
+        ASave()
         PopulateList()
 
     End Sub

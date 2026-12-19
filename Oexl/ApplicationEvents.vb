@@ -8,6 +8,18 @@
 
     Partial Friend Class MyApplication
 
+        Private Sub Oexl_Startup(sender As Object, e As Microsoft.VisualBasic.ApplicationServices.StartupEventArgs) Handles Me.Startup
+            If e.CommandLine.Count >= 2 AndAlso e.CommandLine(0) = "--operator" Then
+                My.Settings.OperatorName = e.CommandLine(1)
+                Return
+            End If
+
+            Dim defaultOperator As String = My.Settings.OperatorDefaultProfile
+            If Not String.IsNullOrWhiteSpace(defaultOperator) Then
+                My.Settings.OperatorName = defaultOperator
+            End If
+        End Sub
+
 
 
 

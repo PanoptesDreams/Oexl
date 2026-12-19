@@ -3,6 +3,8 @@
 
     Private Sub Launcher_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
+        TitleStyle = FormTitleStyle.None
+
         OperatorLoader()
 
         PositionElements()
@@ -72,7 +74,7 @@
 
     Private Sub PictureBoxToolbox_Click(sender As Object, e As EventArgs) Handles PictureBoxToolbox.Click
 
-        Summon(Toolbox)
+        Summon(FormToolbox)
 
     End Sub
 

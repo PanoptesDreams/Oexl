@@ -1,6 +1,6 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class Launcher
-    Inherits RoundedForm
+    Inherits FormNoptix
 
     'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -28,9 +28,6 @@ Partial Class Launcher
         Me.PictureBoxOperatorAvatar = New System.Windows.Forms.PictureBox()
         Me.PictureBoxToolbox = New System.Windows.Forms.PictureBox()
         Me.PictureBoxShutdown = New System.Windows.Forms.PictureBox()
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBoxOperatorAvatar, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBoxToolbox, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBoxShutdown, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -38,15 +35,12 @@ Partial Class Launcher
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(965, 3)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(965, 21)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(965, 39)
         '
         'LabelOperatorName
         '
@@ -103,31 +97,34 @@ Partial Class Launcher
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(824, 83)
-        Me.Controls.Add(Me.PictureBoxShutdown)
-        Me.Controls.Add(Me.PictureBoxToolbox)
-        Me.Controls.Add(Me.PictureBoxOperatorAvatar)
-        Me.Controls.Add(Me.LabelGreeting)
-        Me.Controls.Add(Me.LabelOperatorName)
+        Dim contentHost As New System.Windows.Forms.Panel()
+        contentHost.Name = "ContentHost"
+        contentHost.Size = Me.ClientSize
+        contentHost.Controls.Add(Me.PictureBoxShutdown)
+        contentHost.Controls.Add(Me.PictureBoxToolbox)
+        contentHost.Controls.Add(Me.PictureBoxOperatorAvatar)
+        contentHost.Controls.Add(Me.LabelGreeting)
+        contentHost.Controls.Add(Me.LabelOperatorName)
         Me.ForeColor = System.Drawing.Color.Purple
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(6, 8, 6, 8)
         Me.Name = "Launcher"
         Me.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Text = "Launcher"
-        Me.Controls.SetChildIndex(Me.PictureBoxClose, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMax, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
-        Me.Controls.SetChildIndex(Me.LabelOperatorName, 0)
-        Me.Controls.SetChildIndex(Me.LabelGreeting, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxOperatorAvatar, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxToolbox, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxShutdown, 0)
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
+        contentHost.Controls.SetChildIndex(Me.LabelOperatorName, 0)
+        contentHost.Controls.SetChildIndex(Me.LabelGreeting, 0)
+        contentHost.Controls.SetChildIndex(Me.PictureBoxOperatorAvatar, 0)
+        contentHost.Controls.SetChildIndex(Me.PictureBoxToolbox, 0)
+        contentHost.Controls.SetChildIndex(Me.PictureBoxShutdown, 0)
         CType(Me.PictureBoxOperatorAvatar, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBoxToolbox, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBoxShutdown, System.ComponentModel.ISupportInitialize).EndInit()
+        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
+        Me.ApplyBorderThickness()
+        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
+        Me.PanelBody.Controls.Add(contentHost)
+        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

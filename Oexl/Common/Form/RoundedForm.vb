@@ -111,8 +111,9 @@ Public Class RoundedForm
         BorderColor = BorderColorize(BackColor)
 
         ' Draw a custom border using Pen and predetermined Arc Paths in SetRoundEdges()
-        Dim pen1 As New Pen(BorderColor, 6)
-        e.Graphics.DrawPath(pen1, BorderPath)
+        Using pen1 As New Pen(BorderColor, Math.Max(1.0F, CSng(My.Settings.FormBorderThickness)))
+            e.Graphics.DrawPath(pen1, BorderPath)
+        End Using
 
     End Sub
 

@@ -247,6 +247,9 @@ Public Module Common
     ''' <param name="Placement">Top, Bottom, Left, Right, Center</param>
     Public Sub Positioner(Sender As Form, Placement As String)
 
+        Dim noptix As FormNoptix = TryCast(Sender, FormNoptix)
+        If noptix IsNot Nothing AndAlso noptix.TryRestoreCustomTransform() Then Return
+
         Dim TaskbarHeight As Integer = 45 ' Height of Windows Explorer Taskbar. Value also regarded as offset.
 
         Dim CenterX As Integer = Screen.PrimaryScreen.Bounds.Width / 2 - Sender.Width / 2
@@ -288,6 +291,8 @@ Public Module Common
                 Sender.Location = New Point(RightX, BottomY)
 
         End Select
+
+        If noptix IsNot Nothing Then noptix.ConstrainToDisplay()
 
     End Sub
 

@@ -1,6 +1,6 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class Toolbox
-    Inherits RoundedForm
+    Inherits FormNoptix
 
     'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()>
@@ -46,22 +46,16 @@ Partial Class Toolbox
         Me.ButtonMusic = New Oexl.RoundedButton()
         Me.ButtonNewToolbox = New Oexl.RoundedButton()
         Me.ButtonReplicationChamber = New Oexl.RoundedButton()
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'PictureBoxClose
         '
-        Me.PictureBoxClose.Location = New System.Drawing.Point(343, 10)
         '
         'PictureBoxMax
         '
-        Me.PictureBoxMax.Location = New System.Drawing.Point(343, 43)
         '
         'PictureBoxMinimize
         '
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(343, 76)
         '
         'ButtonAddFont
         '
@@ -321,63 +315,66 @@ Partial Class Toolbox
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(374, 579)
-        Me.Controls.Add(Me.ButtonNewToolbox)
-        Me.Controls.Add(Me.ButtonReplicationChamber)
-        Me.Controls.Add(Me.ButtonMusic)
-        Me.Controls.Add(Me.ButtonThemeMode)
-        Me.Controls.Add(Me.ButtonNoptix)
-        Me.Controls.Add(Me.ButtonWifi)
-        Me.Controls.Add(Me.ButtonWebHome)
-        Me.Controls.Add(Me.ButtonUpdater)
-        Me.Controls.Add(Me.ButtonToDo)
-        Me.Controls.Add(Me.ButtonGame)
-        Me.Controls.Add(Me.ButtonSystemStats)
-        Me.Controls.Add(Me.ButtonShortcutArrowRemove)
-        Me.Controls.Add(Me.ButtonNotesPlusOne)
-        Me.Controls.Add(Me.ButtonApplications)
-        Me.Controls.Add(Me.ButtonTemplate)
-        Me.Controls.Add(Me.ButtonSettings)
-        Me.Controls.Add(Me.ButtonNotes)
-        Me.Controls.Add(Me.ButtonAlcoholCalc)
-        Me.Controls.Add(Me.ButtonWingetInstall)
-        Me.Controls.Add(Me.ButtonBuildOperatorTree)
-        Me.Controls.Add(Me.ButtonAddOperator)
-        Me.Controls.Add(Me.ButtonRenameSystem)
-        Me.Controls.Add(Me.ButtonAddFont)
+        Dim contentHost As New System.Windows.Forms.Panel()
+        contentHost.Name = "ContentHost"
+        contentHost.Size = Me.ClientSize
+        contentHost.Controls.Add(Me.ButtonNewToolbox)
+        contentHost.Controls.Add(Me.ButtonReplicationChamber)
+        contentHost.Controls.Add(Me.ButtonMusic)
+        contentHost.Controls.Add(Me.ButtonThemeMode)
+        contentHost.Controls.Add(Me.ButtonNoptix)
+        contentHost.Controls.Add(Me.ButtonWifi)
+        contentHost.Controls.Add(Me.ButtonWebHome)
+        contentHost.Controls.Add(Me.ButtonUpdater)
+        contentHost.Controls.Add(Me.ButtonToDo)
+        contentHost.Controls.Add(Me.ButtonGame)
+        contentHost.Controls.Add(Me.ButtonSystemStats)
+        contentHost.Controls.Add(Me.ButtonShortcutArrowRemove)
+        contentHost.Controls.Add(Me.ButtonNotesPlusOne)
+        contentHost.Controls.Add(Me.ButtonApplications)
+        contentHost.Controls.Add(Me.ButtonTemplate)
+        contentHost.Controls.Add(Me.ButtonSettings)
+        contentHost.Controls.Add(Me.ButtonNotes)
+        contentHost.Controls.Add(Me.ButtonAlcoholCalc)
+        contentHost.Controls.Add(Me.ButtonWingetInstall)
+        contentHost.Controls.Add(Me.ButtonBuildOperatorTree)
+        contentHost.Controls.Add(Me.ButtonAddOperator)
+        contentHost.Controls.Add(Me.ButtonRenameSystem)
+        contentHost.Controls.Add(Me.ButtonAddFont)
         Me.ForeColor = System.Drawing.Color.Purple
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(6, 8, 6, 8)
         Me.Name = "Toolbox"
         Me.Text = "Toolbox"
-        Me.Controls.SetChildIndex(Me.ButtonAddFont, 0)
-        Me.Controls.SetChildIndex(Me.ButtonRenameSystem, 0)
-        Me.Controls.SetChildIndex(Me.ButtonAddOperator, 0)
-        Me.Controls.SetChildIndex(Me.ButtonBuildOperatorTree, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxClose, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMax, 0)
-        Me.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
-        Me.Controls.SetChildIndex(Me.ButtonWingetInstall, 0)
-        Me.Controls.SetChildIndex(Me.ButtonAlcoholCalc, 0)
-        Me.Controls.SetChildIndex(Me.ButtonNotes, 0)
-        Me.Controls.SetChildIndex(Me.ButtonSettings, 0)
-        Me.Controls.SetChildIndex(Me.ButtonTemplate, 0)
-        Me.Controls.SetChildIndex(Me.ButtonApplications, 0)
-        Me.Controls.SetChildIndex(Me.ButtonNotesPlusOne, 0)
-        Me.Controls.SetChildIndex(Me.ButtonShortcutArrowRemove, 0)
-        Me.Controls.SetChildIndex(Me.ButtonSystemStats, 0)
-        Me.Controls.SetChildIndex(Me.ButtonGame, 0)
-        Me.Controls.SetChildIndex(Me.ButtonToDo, 0)
-        Me.Controls.SetChildIndex(Me.ButtonUpdater, 0)
-        Me.Controls.SetChildIndex(Me.ButtonWebHome, 0)
-        Me.Controls.SetChildIndex(Me.ButtonWifi, 0)
-        Me.Controls.SetChildIndex(Me.ButtonNoptix, 0)
-        Me.Controls.SetChildIndex(Me.ButtonThemeMode, 0)
-        Me.Controls.SetChildIndex(Me.ButtonMusic, 0)
-        Me.Controls.SetChildIndex(Me.ButtonNewToolbox, 0)
-        Me.Controls.SetChildIndex(Me.ButtonReplicationChamber, 0)
-        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
+        contentHost.Controls.SetChildIndex(Me.ButtonAddFont, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonRenameSystem, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonAddOperator, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonBuildOperatorTree, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonWingetInstall, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonAlcoholCalc, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonNotes, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonSettings, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonTemplate, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonApplications, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonNotesPlusOne, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonShortcutArrowRemove, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonSystemStats, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonGame, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonToDo, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonUpdater, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonWebHome, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonWifi, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonNoptix, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonThemeMode, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonMusic, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonNewToolbox, 0)
+        contentHost.Controls.SetChildIndex(Me.ButtonReplicationChamber, 0)
+        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
+        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
+        Me.ApplyBorderThickness()
+        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
+        Me.PanelBody.Controls.Add(contentHost)
+        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
 
     End Sub
