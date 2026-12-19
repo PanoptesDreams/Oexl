@@ -69,13 +69,16 @@
       <Value Profile="(Default)">Local</Value>
     </Setting>
     <Setting Name="ReplicationRemoteUrl" Type="System.String" Scope="User">
-      <Value Profile="(Default)" />
+      <Value Profile="(Default)">https://github.com/panoptesdreams/oexl</Value>
     </Setting>
     <Setting Name="ReplicationRemoteBranch" Type="System.String" Scope="User">
-      <Value Profile="(Default)" />
+      <Value Profile="(Default)">root</Value>
     </Setting>
     <Setting Name="WindowTransforms" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="SystemDebug" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
     </Setting>
   </Settings>
 </SettingsFile>

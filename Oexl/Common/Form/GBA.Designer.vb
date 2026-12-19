@@ -23,17 +23,33 @@ Partial Class GBA
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(GBA))
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Me.ButtonTemplate = New Oexl.RoundedButton()
+        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.PanelBody.SuspendLayout()
+        Me.PanelAnchorTop.SuspendLayout()
+        Me.ContentHost.SuspendLayout()
         Me.SuspendLayout()
         '
-        'PictureBoxClose
+        'PanelBody
         '
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
+        Me.PanelBody.Controls.SetChildIndex(Me.ContentHost, 0)
+        Me.PanelBody.Controls.SetChildIndex(Me.PictureBoxMax, 0)
+        Me.PanelBody.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
+        Me.PanelBody.Controls.SetChildIndex(Me.PictureBoxClose, 0)
         '
-        'PictureBoxMax
+        'ContentHost
         '
-        '
-        'PictureBoxMinimize
-        '
+        Me.ContentHost.Controls.Add(Me.ButtonTemplate)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ContentHost.Location = New System.Drawing.Point(0, 40)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(1223, 972)
+        Me.ContentHost.TabIndex = 3
         '
         'ButtonTemplate
         '
@@ -41,34 +57,33 @@ Partial Class GBA
         Me.ButtonTemplate.Cursor = System.Windows.Forms.Cursors.Hand
         Me.ButtonTemplate.Location = New System.Drawing.Point(4, 10)
         Me.ButtonTemplate.Name = "ButtonTemplate"
-        Me.ButtonTemplate.Size = New System.Drawing.Size(106, 57)
+        Me.ButtonTemplate.Size = New System.Drawing.Size(106, 60)
         Me.ButtonTemplate.TabIndex = 10
         Me.ButtonTemplate.Text = "Fire Red"
         Me.ButtonTemplate.UseVisualStyleBackColor = False
         '
         'GBA
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(450, 222)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.ButtonTemplate)
+        Me.ClientSize = New System.Drawing.Size(462, 288)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "GBA"
         Me.Text = "GBA"
-        contentHost.Controls.SetChildIndex(Me.ButtonTemplate, 0)
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
-        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.TitleStyle = Oexl.FormTitleStyle.Notch
+        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.PanelBody.ResumeLayout(False)
+        Me.PanelAnchorTop.ResumeLayout(False)
+        Me.PanelAnchorTop.PerformLayout()
+        Me.ContentHost.ResumeLayout(False)
         Me.ResumeLayout(False)
+        Me.PerformLayout()
 
     End Sub
 
     Friend WithEvents ButtonTemplate As RoundedButton
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class

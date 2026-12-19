@@ -22,6 +22,7 @@ Partial Class Settings
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Settings))
         Me.LabelSettingTheme = New System.Windows.Forms.Label()
         Me.LabelSettingOperatorColorPrimary = New System.Windows.Forms.Label()
@@ -453,20 +454,19 @@ Partial Class Settings
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1137, 534)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.Panel3)
-        contentHost.Controls.Add(Me.Panel2)
-        contentHost.Controls.Add(Me.Panel1)
+        Me.ClientSize = New System.Drawing.Size(1149, 586)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(1137, 534)
+        Me.ContentHost.Controls.Add(Me.Panel3)
+        Me.ContentHost.Controls.Add(Me.Panel2)
+        Me.ContentHost.Controls.Add(Me.Panel1)
         Me.ForeColor = System.Drawing.Color.DarkOrchid
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "Settings"
         Me.Text = "Settings"
-        contentHost.Controls.SetChildIndex(Me.Panel1, 0)
-        contentHost.Controls.SetChildIndex(Me.Panel2, 0)
-        contentHost.Controls.SetChildIndex(Me.Panel3, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.Panel1, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.Panel2, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.Panel3, 0)
         Me.PanelSettingsOperatorPictureChange.ResumeLayout(False)
         CType(Me.PictureBoxSettingsOperatorAvatar, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
@@ -476,12 +476,9 @@ Partial Class Settings
         CType(Me.NumUpDownFormCornerRadius, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel3.ResumeLayout(False)
         CType(Me.PicRestartApp, System.ComponentModel.ISupportInitialize).EndInit()
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
         Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
 
     End Sub
@@ -514,4 +511,5 @@ Partial Class Settings
     Friend WithEvents LabelSettingFormCornerRadiusDisplay As Label
     Friend WithEvents NumUpDownFormCornerRadius As NumericUpDown
     Friend WithEvents PicRestartApp As PictureBox
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class

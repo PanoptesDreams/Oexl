@@ -22,6 +22,7 @@ Partial Class Operators
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Me.components = New System.ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Operators))
         Me.ImageListOperator = New System.Windows.Forms.ImageList(Me.components)
@@ -123,34 +124,29 @@ Partial Class Operators
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(10.0!, 22.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(416, 389)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.ButtonSetJunction)
-        contentHost.Controls.Add(Me.ButtonClearDefaultOperator)
-        contentHost.Controls.Add(Me.ButtonSetDefaultOperator)
-        contentHost.Controls.Add(Me.ButtonSelectOperator)
-        contentHost.Controls.Add(Me.ButtonAddOperator)
-        contentHost.Controls.Add(Me.CheckedListBoxOperators)
+        Me.ClientSize = New System.Drawing.Size(428, 441)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(416, 389)
+        Me.ContentHost.Controls.Add(Me.ButtonSetJunction)
+        Me.ContentHost.Controls.Add(Me.ButtonClearDefaultOperator)
+        Me.ContentHost.Controls.Add(Me.ButtonSetDefaultOperator)
+        Me.ContentHost.Controls.Add(Me.ButtonSelectOperator)
+        Me.ContentHost.Controls.Add(Me.ButtonAddOperator)
+        Me.ContentHost.Controls.Add(Me.CheckedListBoxOperators)
         Me.ForeColor = System.Drawing.Color.DarkOrchid
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(7, 9, 7, 9)
         Me.Name = "Operators"
-        Me.Padding = New System.Windows.Forms.Padding(4, 6, 4, 6)
         Me.Text = "Operators"
-        contentHost.Controls.SetChildIndex(Me.CheckedListBoxOperators, 0)
-        contentHost.Controls.SetChildIndex(Me.ButtonAddOperator, 0)
-        contentHost.Controls.SetChildIndex(Me.ButtonSelectOperator, 0)
-        contentHost.Controls.SetChildIndex(Me.ButtonSetDefaultOperator, 0)
-        contentHost.Controls.SetChildIndex(Me.ButtonClearDefaultOperator, 0)
-        contentHost.Controls.SetChildIndex(Me.ButtonSetJunction, 0)
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
+        Me.ContentHost.Controls.SetChildIndex(Me.CheckedListBoxOperators, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.ButtonAddOperator, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.ButtonSelectOperator, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.ButtonSetDefaultOperator, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.ButtonClearDefaultOperator, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.ButtonSetJunction, 0)
         Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
 
     End Sub
@@ -162,4 +158,5 @@ Partial Class Operators
     Friend WithEvents ButtonSetDefaultOperator As RoundedButton
     Friend WithEvents ButtonClearDefaultOperator As RoundedButton
     Friend WithEvents ButtonSetJunction As RoundedButton
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class

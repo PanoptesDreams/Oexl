@@ -1,12 +1,14 @@
-﻿Imports System.Drawing.Drawing2D
-
-Public Enum FormTitleStyle
-    None
-    Notch
-    Chonk
-End Enum
+Imports System.Drawing.Drawing2D
 
 Public Class FormNoptix
+    ' The designer constructs inherited forms without a fully initialized application.
+    Private ReadOnly Property IsDesignSurface As Boolean
+        Get
+            Return Me.DesignMode OrElse
+                (Me.Site IsNot Nothing AndAlso Me.Site.DesignMode) OrElse
+                System.ComponentModel.LicenseManager.UsageMode = System.ComponentModel.LicenseUsageMode.Designtime
+        End Get
+    End Property
 
     ' Keep normal bounds separate from maximized and minimized bounds.
     Private transformTracking As Boolean
@@ -111,7 +113,7 @@ Public Class FormNoptix
     ' Border
     Private BorderPath As New GraphicsPath()
     Private BorderColor As Color = BorderColorize(BackColor)
-    Private BorderRadius As Integer = My.Settings.FormRadius
+    Private BorderRadius As Integer = 20
     Private appliedBorderThickness As Integer
     Private titleNotch As NotchedTitlePanel
     Private currentTitleStyle As FormTitleStyle = FormTitleStyle.Notch
@@ -238,6 +240,7 @@ Public Class FormNoptix
     End Sub
 
     Friend Sub ApplyBorderThickness()
+        If IsDesignSurface Then Return
         Dim thickness As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
         If thickness = appliedBorderThickness OrElse PanelBody Is Nothing Then Return
         appliedBorderThickness = thickness
@@ -246,6 +249,7 @@ Public Class FormNoptix
         Dim sideHeight As Integer = Math.Max(0, ClientSize.Height - 2 * thickness)
         SuspendLayout()
         Try
+            Me.Padding = New Padding(thickness)
             For Each anchor As Panel In New Panel() {PanelAnchorTop, PanelAnchorBottom, PanelAnchorLeft, PanelAnchorRight, PanelAnchorTopLeft, PanelAnchorTopRight, PanelAnchorBottomLeft, PanelAnchorBottomRight}
                 anchor.AutoSize = False
             Next
@@ -267,6 +271,7 @@ Public Class FormNoptix
     End Sub
 
     Private Sub Form_Activated(sender As Object, e As EventArgs) Handles Me.Activated
+        If IsDesignSurface Then Return
         ApplyBorderThickness()
     End Sub
 
@@ -280,6 +285,8 @@ Public Class FormNoptix
 
     ' Form Loading event handler
     Private Sub RoundedForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        If IsDesignSurface Then Return
+        BorderRadius = Math.Max(1, CInt(My.Settings.FormRadius))
 
         BackColor = My.Settings.OperatorColorPrimary
         ForeColor = My.Settings.OperatorColorSecondary
@@ -301,14 +308,110 @@ Public Class FormNoptix
     End Sub
 
     Private Sub UpdateEdgeColors()
+        If IsDesignSurface Then Return
         Dim edgeColor As Color = BorderColorize(BackColor)
         For Each anchor As Panel In New Panel() {PanelAnchorTop, PanelAnchorBottom, PanelAnchorLeft, PanelAnchorRight, PanelAnchorTopLeft, PanelAnchorTopRight, PanelAnchorBottomLeft, PanelAnchorBottomRight}
             If anchor IsNot Nothing Then anchor.BackColor = edgeColor
         Next
+        If My.Settings.SystemDebug Then
+            If PanelAnchorTop IsNot Nothing Then PanelAnchorTop.BackColor = Color.LimeGreen
+            If PanelAnchorBottom IsNot Nothing Then PanelAnchorBottom.BackColor = Color.Magenta
+            If PanelAnchorLeft IsNot Nothing Then PanelAnchorLeft.BackColor = Color.DarkOrange
+            If PanelAnchorRight IsNot Nothing Then PanelAnchorRight.BackColor = Color.DeepSkyBlue
+            If PanelAnchorTopLeft IsNot Nothing Then PanelAnchorTopLeft.BackColor = Color.Red
+            If PanelAnchorTopRight IsNot Nothing Then PanelAnchorTopRight.BackColor = Color.Yellow
+            If PanelAnchorBottomLeft IsNot Nothing Then PanelAnchorBottomLeft.BackColor = Color.Violet
+            If PanelAnchorBottomRight IsNot Nothing Then PanelAnchorBottomRight.BackColor = Color.Turquoise
+        End If
         If titleNotch IsNot Nothing Then
             titleNotch.NotchColor = edgeColor
             titleNotch.Invalidate()
         End If
+    End Sub
+
+    ' Observe the control tree so dynamically created layouts are visible too.
+    Private ReadOnly debugControls As New HashSet(Of Control)
+    Private debugActive As Boolean
+
+    Private Function IsResizeAnchor(control As Control) As Boolean
+        Return control Is PanelAnchorTop OrElse control Is PanelAnchorBottom OrElse
+            control Is PanelAnchorLeft OrElse control Is PanelAnchorRight OrElse
+            control Is PanelAnchorTopLeft OrElse control Is PanelAnchorTopRight OrElse
+            control Is PanelAnchorBottomLeft OrElse control Is PanelAnchorBottomRight
+    End Function
+
+    Private Sub ObserveDebugControl(control As Control)
+        If Not debugControls.Add(control) Then Return
+        AddHandler control.ControlAdded, AddressOf DebugControlAdded
+        AddHandler control.ControlRemoved, AddressOf DebugControlRemoved
+        If control IsNot Me AndAlso Not IsResizeAnchor(control) AndAlso control IsNot titleNotch AndAlso
+            (TypeOf control Is Panel OrElse TypeOf control Is Label OrElse TypeOf control Is PictureBox OrElse TypeOf control Is GroupBox) Then
+            AddHandler control.Paint, AddressOf PaintDebugOutline
+            control.Invalidate()
+        End If
+        For Each child As Control In control.Controls
+            ObserveDebugControl(child)
+        Next
+    End Sub
+
+    Private Sub StopObservingDebugControl(control As Control)
+        If Not debugControls.Remove(control) Then Return
+        RemoveHandler control.ControlAdded, AddressOf DebugControlAdded
+        RemoveHandler control.ControlRemoved, AddressOf DebugControlRemoved
+        RemoveHandler control.Paint, AddressOf PaintDebugOutline
+        If Not control.IsDisposed Then control.Invalidate()
+        For Each child As Control In control.Controls
+            StopObservingDebugControl(child)
+        Next
+    End Sub
+
+    Private Sub DebugControlAdded(sender As Object, e As ControlEventArgs)
+        ObserveDebugControl(e.Control)
+    End Sub
+
+    Private Sub DebugControlRemoved(sender As Object, e As ControlEventArgs)
+        StopObservingDebugControl(e.Control)
+    End Sub
+
+    Private Sub PaintDebugOutline(sender As Object, e As PaintEventArgs)
+        Dim control As Control = DirectCast(sender, Control)
+        If control.ClientSize.Width < 2 OrElse control.ClientSize.Height < 2 Then Return
+        Dim outlineColor As Color = Color.DeepSkyBlue
+        If TypeOf control Is Label Then outlineColor = Color.Magenta
+        If TypeOf control Is PictureBox Then outlineColor = Color.DarkOrange
+        If TypeOf control Is GroupBox Then outlineColor = Color.LimeGreen
+        Using pen As New Pen(outlineColor)
+            pen.DashStyle = DashStyle.Dot
+            e.Graphics.DrawRectangle(pen, 0, 0, control.ClientSize.Width - 1, control.ClientSize.Height - 1)
+        End Using
+    End Sub
+
+    Private Sub RefreshSystemDebug()
+        If debugActive <> My.Settings.SystemDebug Then
+            debugActive = My.Settings.SystemDebug
+            If debugActive Then
+                ObserveDebugControl(Me)
+            Else
+                StopObservingDebugControl(Me)
+            End If
+        End If
+        UpdateEdgeColors()
+    End Sub
+
+    Private Sub DebugSettingChanged(sender As Object, e As System.ComponentModel.PropertyChangedEventArgs)
+        If e.PropertyName = NameOf(My.Settings.SystemDebug) Then RefreshSystemDebug()
+    End Sub
+
+    Private Sub StartSystemDebug(sender As Object, e As EventArgs) Handles MyBase.Load
+        If IsDesignSurface Then Return
+        AddHandler My.Settings.PropertyChanged, AddressOf DebugSettingChanged
+        RefreshSystemDebug()
+    End Sub
+
+    Private Sub StopSystemDebug(sender As Object, e As EventArgs) Handles Me.Disposed
+        If IsDesignSurface Then Return
+        RemoveHandler My.Settings.PropertyChanged, AddressOf DebugSettingChanged
+        StopObservingDebugControl(Me)
     End Sub
 
     Private Sub Form_BackColorChanged(sender As Object, e As EventArgs) Handles Me.BackColorChanged
@@ -366,6 +469,7 @@ Public Class FormNoptix
 
 
     Private Sub SetRoundEdges() ' Define the shape of the GraphicsPath object to be rounded corners
+        If IsDesignSurface OrElse BorderPath Is Nothing OrElse Width < BorderRadius OrElse Height < BorderRadius Then Return
 
         BorderPath.Reset()
         BorderPath.StartFigure()
@@ -386,6 +490,7 @@ Public Class FormNoptix
 
     ' Form Painting event Handler
     Private Sub RoundedForm_Paint(sender As Object, e As PaintEventArgs) Handles Me.Paint
+        If IsDesignSurface OrElse BorderPath Is Nothing Then Return
 
         BorderColor = BorderColorize(BackColor)
 
@@ -575,6 +680,72 @@ Public Class FormNoptix
     End Sub
 
     ' Maximize
+    Private WithEvents inflationTimer As New System.Windows.Forms.Timer With {.Interval = 16}
+    Private ReadOnly inflationClock As New System.Diagnostics.Stopwatch()
+    Private inflationStart As Rectangle
+    Private inflationTarget As Rectangle
+    Private inflationHeld As Boolean
+
+    Private Sub PictureBoxMax_MouseDown(sender As Object, e As MouseEventArgs) Handles PictureBoxMax.MouseDown
+        If e.Button <> MouseButtons.Left OrElse WindowState = FormWindowState.Minimized Then Return
+        inflationHeld = False
+        inflationStart = Bounds
+        Dim area As Rectangle = Screen.FromRectangle(Bounds).WorkingArea
+        Dim width As Integer = area.Width
+        Dim height As Integer = area.Height
+        If MaximumSize.Width > 0 Then width = Math.Min(width, MaximumSize.Width)
+        If MaximumSize.Height > 0 Then height = Math.Min(height, MaximumSize.Height)
+        inflationTarget = New Rectangle(area.Left + (area.Width - width) \ 2, area.Top + (area.Height - height) \ 2, width, height)
+        PictureBoxMax.Capture = True
+        inflationClock.Restart()
+        inflationTimer.Start()
+    End Sub
+
+    Private Sub InflationTimer_Tick(sender As Object, e As EventArgs) Handles inflationTimer.Tick
+        Const holdDelay As Double = 400
+        Const inflationDuration As Double = 2000
+        Dim elapsed As Double = inflationClock.Elapsed.TotalMilliseconds - holdDelay
+        If elapsed < 0 Then Return
+        inflationHeld = True
+        If WindowState <> FormWindowState.Normal Then Return
+
+        Dim progress As Double = Math.Min(1.0, elapsed / inflationDuration)
+        Dim nextBounds As New Rectangle(
+            CInt(inflationStart.X + (inflationTarget.X - inflationStart.X) * progress),
+            CInt(inflationStart.Y + (inflationTarget.Y - inflationStart.Y) * progress),
+            CInt(inflationStart.Width + (inflationTarget.Width - inflationStart.Width) * progress),
+            CInt(inflationStart.Height + (inflationTarget.Height - inflationStart.Height) * progress))
+        If Bounds <> nextBounds Then Bounds = nextBounds
+        If progress >= 1 Then
+            inflationTimer.Stop()
+            ' Preserve the original bounds for the normal restore action.
+            applyingTransform = True
+            Try
+                Bounds = inflationStart
+                WindowState = FormWindowState.Maximized
+                normalTransform = inflationStart
+                transformChanged = True
+            Finally
+                applyingTransform = False
+            End Try
+        End If
+    End Sub
+
+    Private Sub StopInflation() Handles Me.Deactivate, Me.FormClosed, Me.Disposed
+        inflationTimer.Stop()
+        inflationClock.Stop()
+    End Sub
+
+    Private Sub PictureBoxMax_MouseCaptureChanged(sender As Object, e As EventArgs) Handles PictureBoxMax.MouseCaptureChanged
+        If Not PictureBoxMax.Capture Then StopInflation()
+    End Sub
+
+    Private Sub PictureBoxMax_MouseUp(sender As Object, e As MouseEventArgs) Handles PictureBoxMax.MouseUp
+        If e.Button <> MouseButtons.Left Then Return
+        inflationTimer.Stop()
+        inflationClock.Stop()
+    End Sub
+
     Private Sub PictureBoxMax_MouseEnter(sender As Object, e As EventArgs) Handles PictureBoxMax.MouseEnter
 
         If WindowState = FormWindowState.Maximized Then
@@ -597,6 +768,7 @@ Public Class FormNoptix
 
     Private Sub PictureBoxMax_Click(sender As Object, e As EventArgs) Handles PictureBoxMax.Click
 
+        If inflationHeld Then Return
         ToggleMaximized(Me)
 
     End Sub
@@ -623,3 +795,9 @@ Public Class FormNoptix
 #End Region
 
 End Class
+
+Public Enum FormTitleStyle
+    None
+    Notch
+    Chonk
+End Enum

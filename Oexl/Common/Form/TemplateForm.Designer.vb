@@ -22,6 +22,7 @@ Partial Class TemplateForm
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(TemplateForm))
         Me.ButtonTemplate = New Oexl.RoundedButton()
         Me.Label1 = New System.Windows.Forms.Label()
@@ -70,26 +71,22 @@ Partial Class TemplateForm
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(800, 450)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.Label2)
-        contentHost.Controls.Add(Me.Label1)
-        contentHost.Controls.Add(Me.ButtonTemplate)
+        Me.ClientSize = New System.Drawing.Size(812, 502)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(800, 450)
+        Me.ContentHost.Controls.Add(Me.Label2)
+        Me.ContentHost.Controls.Add(Me.Label1)
+        Me.ContentHost.Controls.Add(Me.ButtonTemplate)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "TemplateForm"
         Me.Text = "TemplateForm"
-        contentHost.Controls.SetChildIndex(Me.ButtonTemplate, 0)
-        contentHost.Controls.SetChildIndex(Me.Label1, 0)
-        contentHost.Controls.SetChildIndex(Me.Label2, 0)
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
+        Me.ContentHost.Controls.SetChildIndex(Me.ButtonTemplate, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.Label1, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.Label2, 0)
         Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -98,4 +95,5 @@ Partial Class TemplateForm
     Friend WithEvents ButtonTemplate As RoundedButton
     Friend WithEvents Label1 As Label
     Friend WithEvents Label2 As Label
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class

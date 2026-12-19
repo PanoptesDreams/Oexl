@@ -22,6 +22,7 @@ Partial Class Arguments
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Arguments))
         Me.ListBoxArguments = New System.Windows.Forms.ListBox()
         Me.SuspendLayout()
@@ -52,25 +53,22 @@ Partial Class Arguments
         Me.AutoScaleDimensions = New System.Drawing.SizeF(10.0!, 22.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.AutoSize = True
-        Me.ClientSize = New System.Drawing.Size(421, 450)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.ListBoxArguments)
+        Me.ClientSize = New System.Drawing.Size(433, 502)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(421, 450)
+        Me.ContentHost.Controls.Add(Me.ListBoxArguments)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "Arguments"
         Me.Text = "Arguments"
-        contentHost.Controls.SetChildIndex(Me.ListBoxArguments, 0)
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
+        Me.ContentHost.Controls.SetChildIndex(Me.ListBoxArguments, 0)
         Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
 
     End Sub
 
     Friend WithEvents ListBoxArguments As ListBox
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class

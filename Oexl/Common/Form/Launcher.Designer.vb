@@ -23,108 +23,116 @@ Partial Class Launcher
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Launcher))
-        Me.LabelOperatorName = New System.Windows.Forms.Label()
-        Me.LabelGreeting = New System.Windows.Forms.Label()
-        Me.PictureBoxOperatorAvatar = New System.Windows.Forms.PictureBox()
-        Me.PictureBoxToolbox = New System.Windows.Forms.PictureBox()
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Me.PictureBoxShutdown = New System.Windows.Forms.PictureBox()
-        CType(Me.PictureBoxOperatorAvatar, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBoxToolbox, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.PictureBoxToolbox = New System.Windows.Forms.PictureBox()
+        Me.PictureBoxOperatorAvatar = New System.Windows.Forms.PictureBox()
+        Me.LabelGreeting = New System.Windows.Forms.Label()
+        Me.LabelOperatorName = New System.Windows.Forms.Label()
+        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.PanelBody.SuspendLayout()
+        Me.PanelAnchorTop.SuspendLayout()
+        Me.ContentHost.SuspendLayout()
         CType(Me.PictureBoxShutdown, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBoxToolbox, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBoxOperatorAvatar, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
-        'PictureBoxClose
+        'PanelBody
         '
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.PanelBody.Controls.SetChildIndex(Me.ContentHost, 0)
+        Me.PanelBody.Controls.SetChildIndex(Me.PictureBoxMax, 0)
+        Me.PanelBody.Controls.SetChildIndex(Me.PictureBoxMinimize, 0)
+        Me.PanelBody.Controls.SetChildIndex(Me.PictureBoxClose, 0)
         '
-        'PictureBoxMax
+        'ContentHost
         '
-        '
-        'PictureBoxMinimize
-        '
-        '
-        'LabelOperatorName
-        '
-        Me.LabelOperatorName.AutoSize = True
-        Me.LabelOperatorName.Location = New System.Drawing.Point(7, 39)
-        Me.LabelOperatorName.Name = "LabelOperatorName"
-        Me.LabelOperatorName.Size = New System.Drawing.Size(114, 20)
-        Me.LabelOperatorName.TabIndex = 1
-        Me.LabelOperatorName.Text = "OperatorName"
-        '
-        'LabelGreeting
-        '
-        Me.LabelGreeting.AutoSize = True
-        Me.LabelGreeting.Location = New System.Drawing.Point(7, 19)
-        Me.LabelGreeting.Name = "LabelGreeting"
-        Me.LabelGreeting.Size = New System.Drawing.Size(71, 20)
-        Me.LabelGreeting.TabIndex = 2
-        Me.LabelGreeting.Text = "Greeting"
-        '
-        'PictureBoxOperatorAvatar
-        '
-        Me.PictureBoxOperatorAvatar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
-        Me.PictureBoxOperatorAvatar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.PictureBoxOperatorAvatar.Location = New System.Drawing.Point(363, 13)
-        Me.PictureBoxOperatorAvatar.Name = "PictureBoxOperatorAvatar"
-        Me.PictureBoxOperatorAvatar.Size = New System.Drawing.Size(51, 50)
-        Me.PictureBoxOperatorAvatar.TabIndex = 3
-        Me.PictureBoxOperatorAvatar.TabStop = False
-        '
-        'PictureBoxToolbox
-        '
-        Me.PictureBoxToolbox.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
-        Me.PictureBoxToolbox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.PictureBoxToolbox.Location = New System.Drawing.Point(249, 13)
-        Me.PictureBoxToolbox.Name = "PictureBoxToolbox"
-        Me.PictureBoxToolbox.Padding = New System.Windows.Forms.Padding(3)
-        Me.PictureBoxToolbox.Size = New System.Drawing.Size(51, 50)
-        Me.PictureBoxToolbox.TabIndex = 4
-        Me.PictureBoxToolbox.TabStop = False
+        Me.ContentHost.Controls.Add(Me.PictureBoxShutdown)
+        Me.ContentHost.Controls.Add(Me.PictureBoxToolbox)
+        Me.ContentHost.Controls.Add(Me.PictureBoxOperatorAvatar)
+        Me.ContentHost.Controls.Add(Me.LabelGreeting)
+        Me.ContentHost.Controls.Add(Me.LabelOperatorName)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ContentHost.Location = New System.Drawing.Point(0, 0)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(1223, 1012)
+        Me.ContentHost.TabIndex = 3
         '
         'PictureBoxShutdown
         '
         Me.PictureBoxShutdown.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
         Me.PictureBoxShutdown.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.PictureBoxShutdown.Location = New System.Drawing.Point(306, 13)
+        Me.PictureBoxShutdown.Location = New System.Drawing.Point(306, 14)
         Me.PictureBoxShutdown.Name = "PictureBoxShutdown"
         Me.PictureBoxShutdown.Padding = New System.Windows.Forms.Padding(3)
-        Me.PictureBoxShutdown.Size = New System.Drawing.Size(51, 50)
+        Me.PictureBoxShutdown.Size = New System.Drawing.Size(51, 52)
         Me.PictureBoxShutdown.TabIndex = 5
         Me.PictureBoxShutdown.TabStop = False
         '
+        'PictureBoxToolbox
+        '
+        Me.PictureBoxToolbox.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
+        Me.PictureBoxToolbox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.PictureBoxToolbox.Location = New System.Drawing.Point(249, 14)
+        Me.PictureBoxToolbox.Name = "PictureBoxToolbox"
+        Me.PictureBoxToolbox.Padding = New System.Windows.Forms.Padding(3)
+        Me.PictureBoxToolbox.Size = New System.Drawing.Size(51, 52)
+        Me.PictureBoxToolbox.TabIndex = 4
+        Me.PictureBoxToolbox.TabStop = False
+        '
+        'PictureBoxOperatorAvatar
+        '
+        Me.PictureBoxOperatorAvatar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
+        Me.PictureBoxOperatorAvatar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.PictureBoxOperatorAvatar.Location = New System.Drawing.Point(363, 14)
+        Me.PictureBoxOperatorAvatar.Name = "PictureBoxOperatorAvatar"
+        Me.PictureBoxOperatorAvatar.Size = New System.Drawing.Size(51, 52)
+        Me.PictureBoxOperatorAvatar.TabIndex = 3
+        Me.PictureBoxOperatorAvatar.TabStop = False
+        '
+        'LabelGreeting
+        '
+        Me.LabelGreeting.AutoSize = True
+        Me.LabelGreeting.Location = New System.Drawing.Point(7, 20)
+        Me.LabelGreeting.Name = "LabelGreeting"
+        Me.LabelGreeting.Size = New System.Drawing.Size(70, 21)
+        Me.LabelGreeting.TabIndex = 2
+        Me.LabelGreeting.Text = "Greeting"
+        '
+        'LabelOperatorName
+        '
+        Me.LabelOperatorName.AutoSize = True
+        Me.LabelOperatorName.Location = New System.Drawing.Point(7, 41)
+        Me.LabelOperatorName.Name = "LabelOperatorName"
+        Me.LabelOperatorName.Size = New System.Drawing.Size(115, 21)
+        Me.LabelOperatorName.TabIndex = 1
+        Me.LabelOperatorName.Text = "OperatorName"
+        '
         'Launcher
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(824, 83)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.PictureBoxShutdown)
-        contentHost.Controls.Add(Me.PictureBoxToolbox)
-        contentHost.Controls.Add(Me.PictureBoxOperatorAvatar)
-        contentHost.Controls.Add(Me.LabelGreeting)
-        contentHost.Controls.Add(Me.LabelOperatorName)
+        Me.ClientSize = New System.Drawing.Size(836, 100)
         Me.ForeColor = System.Drawing.Color.Purple
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(6, 8, 6, 8)
         Me.Name = "Launcher"
-        Me.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Text = "Launcher"
-        contentHost.Controls.SetChildIndex(Me.LabelOperatorName, 0)
-        contentHost.Controls.SetChildIndex(Me.LabelGreeting, 0)
-        contentHost.Controls.SetChildIndex(Me.PictureBoxOperatorAvatar, 0)
-        contentHost.Controls.SetChildIndex(Me.PictureBoxToolbox, 0)
-        contentHost.Controls.SetChildIndex(Me.PictureBoxShutdown, 0)
-        CType(Me.PictureBoxOperatorAvatar, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBoxToolbox, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.TitleStyle = Oexl.FormTitleStyle.Notch
+        CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.PanelBody.ResumeLayout(False)
+        Me.PanelAnchorTop.ResumeLayout(False)
+        Me.PanelAnchorTop.PerformLayout()
+        Me.ContentHost.ResumeLayout(False)
+        Me.ContentHost.PerformLayout()
         CType(Me.PictureBoxShutdown, System.ComponentModel.ISupportInitialize).EndInit()
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
-        Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        CType(Me.PictureBoxToolbox, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBoxOperatorAvatar, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -135,4 +143,5 @@ Partial Class Launcher
     Friend WithEvents PictureBoxOperatorAvatar As PictureBox
     Friend WithEvents PictureBoxToolbox As PictureBox
     Friend WithEvents PictureBoxShutdown As PictureBox
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class

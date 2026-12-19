@@ -22,6 +22,7 @@ Partial Class WebHome
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(WebHome))
         Me.WebViewHome = New Microsoft.Web.WebView2.WinForms.WebView2()
         CType(Me.WebViewHome, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -55,27 +56,23 @@ Partial Class WebHome
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1170, 818)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.WebViewHome)
+        Me.ClientSize = New System.Drawing.Size(1182, 870)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(1170, 818)
+        Me.ContentHost.Controls.Add(Me.WebViewHome)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "WebHome"
-        Me.Padding = New System.Windows.Forms.Padding(3, 3, 27, 3)
         Me.Text = "WebHome"
-        contentHost.Controls.SetChildIndex(Me.WebViewHome, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.WebViewHome, 0)
         CType(Me.WebViewHome, System.ComponentModel.ISupportInitialize).EndInit()
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
         Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
 
     End Sub
 
     Friend WithEvents WebViewHome As Microsoft.Web.WebView2.WinForms.WebView2
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class

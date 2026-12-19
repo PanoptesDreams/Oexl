@@ -1,4 +1,4 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FormNoptix
     Inherits System.Windows.Forms.Form
 
@@ -49,7 +49,7 @@ Partial Class FormNoptix
         Me.PictureBoxClose.BackgroundImage = Global.Oexl.My.Resources.Resources.circle_grey
         Me.PictureBoxClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBoxClose.Cursor = System.Windows.Forms.Cursors.Arrow
-        Me.PictureBoxClose.Location = New System.Drawing.Point(1193, 9)
+        Me.PictureBoxClose.Location = New System.Drawing.Point(1222, 4)
         Me.PictureBoxClose.Margin = New System.Windows.Forms.Padding(3, 9, 9, 3)
         Me.PictureBoxClose.Name = "PictureBoxClose"
         Me.PictureBoxClose.Padding = New System.Windows.Forms.Padding(1)
@@ -64,7 +64,7 @@ Partial Class FormNoptix
         Me.PictureBoxMax.BackgroundImage = Global.Oexl.My.Resources.Resources.square_grey
         Me.PictureBoxMax.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBoxMax.Cursor = System.Windows.Forms.Cursors.Arrow
-        Me.PictureBoxMax.Location = New System.Drawing.Point(1160, 9)
+        Me.PictureBoxMax.Location = New System.Drawing.Point(1195, 4)
         Me.PictureBoxMax.Margin = New System.Windows.Forms.Padding(3, 9, 9, 3)
         Me.PictureBoxMax.Name = "PictureBoxMax"
         Me.PictureBoxMax.Padding = New System.Windows.Forms.Padding(1)
@@ -79,7 +79,7 @@ Partial Class FormNoptix
         Me.PictureBoxMinimize.BackgroundImage = Global.Oexl.My.Resources.Resources.triangle_grey
         Me.PictureBoxMinimize.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBoxMinimize.Cursor = System.Windows.Forms.Cursors.Arrow
-        Me.PictureBoxMinimize.Location = New System.Drawing.Point(1127, 9)
+        Me.PictureBoxMinimize.Location = New System.Drawing.Point(1168, 4)
         Me.PictureBoxMinimize.Margin = New System.Windows.Forms.Padding(3, 9, 9, 3)
         Me.PictureBoxMinimize.Name = "PictureBoxMinimize"
         Me.PictureBoxMinimize.Padding = New System.Windows.Forms.Padding(1)
@@ -89,53 +89,53 @@ Partial Class FormNoptix
         '
         'LabelFormTitle
         '
-        Me.LabelFormTitle.AutoSize = True
+        Me.LabelFormTitle.AutoSize = False
         Me.LabelFormTitle.BackColor = System.Drawing.Color.Transparent
-        Me.LabelFormTitle.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.LabelFormTitle.Location = New System.Drawing.Point(0, 0)
+        Me.LabelFormTitle.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.LabelFormTitle.Location = New System.Drawing.Point(534, 0)
         Me.LabelFormTitle.Name = "LabelFormTitle"
-        Me.LabelFormTitle.Size = New System.Drawing.Size(144, 21)
+        Me.LabelFormTitle.Size = New System.Drawing.Size(180, 30)
         Me.LabelFormTitle.TabIndex = 0
-        Me.LabelFormTitle.Text = "LabelFormTitle.Text"
+        Me.LabelFormTitle.Text = "Form title"
         Me.LabelFormTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'PanelAnchorRight
         '
         Me.PanelAnchorRight.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PanelAnchorRight.AutoSize = True
+        Me.PanelAnchorRight.AutoSize = False
         Me.PanelAnchorRight.BackColor = System.Drawing.SystemColors.ControlDark
         Me.PanelAnchorRight.Cursor = System.Windows.Forms.Cursors.SizeWE
-        Me.PanelAnchorRight.Location = New System.Drawing.Point(1242, 19)
+        Me.PanelAnchorRight.Location = New System.Drawing.Point(1255, 6)
         Me.PanelAnchorRight.Margin = New System.Windows.Forms.Padding(0)
         Me.PanelAnchorRight.Name = "PanelAnchorRight"
-        Me.PanelAnchorRight.Size = New System.Drawing.Size(19, 1012)
+        Me.PanelAnchorRight.Size = New System.Drawing.Size(6, 1038)
         Me.PanelAnchorRight.TabIndex = 13
         '
         'PanelAnchorLeft
         '
         Me.PanelAnchorLeft.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.PanelAnchorLeft.AutoSize = True
+        Me.PanelAnchorLeft.AutoSize = False
         Me.PanelAnchorLeft.BackColor = System.Drawing.SystemColors.ControlDark
         Me.PanelAnchorLeft.Cursor = System.Windows.Forms.Cursors.SizeWE
-        Me.PanelAnchorLeft.Location = New System.Drawing.Point(0, 19)
+        Me.PanelAnchorLeft.Location = New System.Drawing.Point(0, 6)
         Me.PanelAnchorLeft.Margin = New System.Windows.Forms.Padding(0)
         Me.PanelAnchorLeft.Name = "PanelAnchorLeft"
-        Me.PanelAnchorLeft.Size = New System.Drawing.Size(19, 1012)
+        Me.PanelAnchorLeft.Size = New System.Drawing.Size(6, 1038)
         Me.PanelAnchorLeft.TabIndex = 11
         '
         'PanelAnchorBottom
         '
         Me.PanelAnchorBottom.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PanelAnchorBottom.AutoSize = True
+        Me.PanelAnchorBottom.AutoSize = False
         Me.PanelAnchorBottom.BackColor = System.Drawing.SystemColors.ControlDark
         Me.PanelAnchorBottom.Cursor = System.Windows.Forms.Cursors.SizeNS
-        Me.PanelAnchorBottom.Location = New System.Drawing.Point(19, 1031)
+        Me.PanelAnchorBottom.Location = New System.Drawing.Point(6, 1044)
         Me.PanelAnchorBottom.Margin = New System.Windows.Forms.Padding(0)
         Me.PanelAnchorBottom.Name = "PanelAnchorBottom"
-        Me.PanelAnchorBottom.Size = New System.Drawing.Size(1223, 19)
+        Me.PanelAnchorBottom.Size = New System.Drawing.Size(1249, 6)
         Me.PanelAnchorBottom.TabIndex = 8
         '
         'PanelAnchorTopRight
@@ -143,10 +143,10 @@ Partial Class FormNoptix
         Me.PanelAnchorTopRight.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PanelAnchorTopRight.BackColor = System.Drawing.SystemColors.ControlDark
         Me.PanelAnchorTopRight.Cursor = System.Windows.Forms.Cursors.SizeNESW
-        Me.PanelAnchorTopRight.Location = New System.Drawing.Point(1242, 0)
+        Me.PanelAnchorTopRight.Location = New System.Drawing.Point(1255, 0)
         Me.PanelAnchorTopRight.Margin = New System.Windows.Forms.Padding(0)
         Me.PanelAnchorTopRight.Name = "PanelAnchorTopRight"
-        Me.PanelAnchorTopRight.Size = New System.Drawing.Size(19, 19)
+        Me.PanelAnchorTopRight.Size = New System.Drawing.Size(6, 6)
         Me.PanelAnchorTopRight.TabIndex = 12
         '
         'PanelAnchorTopLeft
@@ -156,7 +156,7 @@ Partial Class FormNoptix
         Me.PanelAnchorTopLeft.Location = New System.Drawing.Point(0, 0)
         Me.PanelAnchorTopLeft.Margin = New System.Windows.Forms.Padding(0)
         Me.PanelAnchorTopLeft.Name = "PanelAnchorTopLeft"
-        Me.PanelAnchorTopLeft.Size = New System.Drawing.Size(19, 19)
+        Me.PanelAnchorTopLeft.Size = New System.Drawing.Size(6, 6)
         Me.PanelAnchorTopLeft.TabIndex = 9
         '
         'PanelAnchorBottomRight
@@ -164,10 +164,10 @@ Partial Class FormNoptix
         Me.PanelAnchorBottomRight.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PanelAnchorBottomRight.BackColor = System.Drawing.SystemColors.ControlDark
         Me.PanelAnchorBottomRight.Cursor = System.Windows.Forms.Cursors.SizeNWSE
-        Me.PanelAnchorBottomRight.Location = New System.Drawing.Point(1242, 1031)
+        Me.PanelAnchorBottomRight.Location = New System.Drawing.Point(1255, 1044)
         Me.PanelAnchorBottomRight.Margin = New System.Windows.Forms.Padding(0)
         Me.PanelAnchorBottomRight.Name = "PanelAnchorBottomRight"
-        Me.PanelAnchorBottomRight.Size = New System.Drawing.Size(19, 19)
+        Me.PanelAnchorBottomRight.Size = New System.Drawing.Size(6, 6)
         Me.PanelAnchorBottomRight.TabIndex = 10
         '
         'PanelAnchorBottomLeft
@@ -175,38 +175,37 @@ Partial Class FormNoptix
         Me.PanelAnchorBottomLeft.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.PanelAnchorBottomLeft.BackColor = System.Drawing.SystemColors.ControlDark
         Me.PanelAnchorBottomLeft.Cursor = System.Windows.Forms.Cursors.SizeNESW
-        Me.PanelAnchorBottomLeft.Location = New System.Drawing.Point(0, 1031)
+        Me.PanelAnchorBottomLeft.Location = New System.Drawing.Point(0, 1044)
         Me.PanelAnchorBottomLeft.Margin = New System.Windows.Forms.Padding(0)
         Me.PanelAnchorBottomLeft.Name = "PanelAnchorBottomLeft"
-        Me.PanelAnchorBottomLeft.Size = New System.Drawing.Size(19, 19)
+        Me.PanelAnchorBottomLeft.Size = New System.Drawing.Size(6, 6)
         Me.PanelAnchorBottomLeft.TabIndex = 6
         '
         'PanelBody
         '
-        Me.PanelBody.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PanelBody.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelBody.Controls.Add(Me.LabelFormTitle)
         Me.PanelBody.Controls.Add(Me.PictureBoxClose)
         Me.PanelBody.Controls.Add(Me.PictureBoxMinimize)
         Me.PanelBody.Controls.Add(Me.PictureBoxMax)
-        Me.PanelBody.Location = New System.Drawing.Point(19, 19)
+        Me.PanelBody.Location = New System.Drawing.Point(6, 6)
         Me.PanelBody.Margin = New System.Windows.Forms.Padding(0)
         Me.PanelBody.Name = "PanelBody"
-        Me.PanelBody.Size = New System.Drawing.Size(1223, 1012)
+        Me.PanelBody.Size = New System.Drawing.Size(1249, 1038)
         Me.PanelBody.TabIndex = 14
         '
         'PanelAnchorTop
         '
         Me.PanelAnchorTop.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PanelAnchorTop.AutoSize = True
+        Me.PanelAnchorTop.AutoSize = False
         Me.PanelAnchorTop.BackColor = System.Drawing.SystemColors.ControlDark
-        Me.PanelAnchorTop.Controls.Add(Me.LabelFormTitle)
+
         Me.PanelAnchorTop.Cursor = System.Windows.Forms.Cursors.SizeNS
-        Me.PanelAnchorTop.Location = New System.Drawing.Point(19, 0)
+        Me.PanelAnchorTop.Location = New System.Drawing.Point(6, 0)
         Me.PanelAnchorTop.Margin = New System.Windows.Forms.Padding(0)
         Me.PanelAnchorTop.Name = "PanelAnchorTop"
-        Me.PanelAnchorTop.Size = New System.Drawing.Size(1223, 21)
+        Me.PanelAnchorTop.Size = New System.Drawing.Size(1249, 6)
         Me.PanelAnchorTop.TabIndex = 15
         '
         'FormNoptix
@@ -230,9 +229,9 @@ Partial Class FormNoptix
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Name = "FormNoptix"
-        Me.Padding = New System.Windows.Forms.Padding(1)
+        Me.Padding = New System.Windows.Forms.Padding(6)
         Me.StartPosition = System.Windows.Forms.FormStartPosition.Manual
-        Me.Text = "RoudedForm"
+        Me.Text = "FormNoptix"
         CType(Me.PictureBoxClose, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBoxMax, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBoxMinimize, System.ComponentModel.ISupportInitialize).EndInit()

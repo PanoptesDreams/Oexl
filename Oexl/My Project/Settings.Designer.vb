@@ -321,7 +321,7 @@ Namespace My
         
         <Global.System.Configuration.UserScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("https://github.com/panoptesdreams/oexl")>  _
         Public Property ReplicationRemoteUrl() As String
             Get
                 Return CType(Me("ReplicationRemoteUrl"),String)
@@ -333,7 +333,7 @@ Namespace My
         
         <Global.System.Configuration.UserScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("root")>  _
         Public Property ReplicationRemoteBranch() As String
             Get
                 Return CType(Me("ReplicationRemoteBranch"),String)
@@ -352,6 +352,18 @@ Namespace My
             End Get
             Set
                 Me("WindowTransforms") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
+        Public Property SystemDebug() As Boolean
+            Get
+                Return CType(Me("SystemDebug"),Boolean)
+            End Get
+            Set
+                Me("SystemDebug") = value
             End Set
         End Property
     End Class

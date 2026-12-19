@@ -22,6 +22,7 @@ Partial Class DiagnosticPanel
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Me.LabelDiagnosticPosition = New System.Windows.Forms.Label()
         Me.LabelDiagnosticWidth = New System.Windows.Forms.Label()
         Me.LabelDiagnosticHeight = New System.Windows.Forms.Label()
@@ -94,24 +95,20 @@ Partial Class DiagnosticPanel
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(499, 215)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.LabelDiagnosticHeightResult)
-        contentHost.Controls.Add(Me.LabelDiagnosticWidthResult)
-        contentHost.Controls.Add(Me.LabelDiagnosticPositionResult)
-        contentHost.Controls.Add(Me.LabelDiagnosticHeight)
-        contentHost.Controls.Add(Me.LabelDiagnosticWidth)
-        contentHost.Controls.Add(Me.LabelDiagnosticPosition)
+        Me.ClientSize = New System.Drawing.Size(511, 267)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(499, 215)
+        Me.ContentHost.Controls.Add(Me.LabelDiagnosticHeightResult)
+        Me.ContentHost.Controls.Add(Me.LabelDiagnosticWidthResult)
+        Me.ContentHost.Controls.Add(Me.LabelDiagnosticPositionResult)
+        Me.ContentHost.Controls.Add(Me.LabelDiagnosticHeight)
+        Me.ContentHost.Controls.Add(Me.LabelDiagnosticWidth)
+        Me.ContentHost.Controls.Add(Me.LabelDiagnosticPosition)
         Me.Name = "DiagnosticPanel"
         Me.Text = "DiagnosticPanel"
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
         Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -123,4 +120,5 @@ Partial Class DiagnosticPanel
     Friend WithEvents LabelDiagnosticHeightResult As Label
     Friend WithEvents LabelDiagnosticWidthResult As Label
     Friend WithEvents LabelDiagnosticPositionResult As Label
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class

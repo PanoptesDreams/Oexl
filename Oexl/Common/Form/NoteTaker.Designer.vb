@@ -22,6 +22,7 @@ Partial Class NoteTaker
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(NoteTaker))
         Me.TextBoxNoteBody = New System.Windows.Forms.RichTextBox()
         Me.ButtonSaveNote = New Oexl.RoundedButton()
@@ -72,33 +73,29 @@ Partial Class NoteTaker
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(10.0!, 22.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(889, 557)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.PicStatus)
-        contentHost.Controls.Add(Me.ButtonSaveNote)
-        contentHost.Controls.Add(Me.TextBoxNoteBody)
+        Me.ClientSize = New System.Drawing.Size(901, 609)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(889, 557)
+        Me.ContentHost.Controls.Add(Me.PicStatus)
+        Me.ContentHost.Controls.Add(Me.ButtonSaveNote)
+        Me.ContentHost.Controls.Add(Me.TextBoxNoteBody)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(4, 6, 4, 6)
         Me.Name = "NoteTaker"
-        Me.Padding = New System.Windows.Forms.Padding(14)
         Me.Text = "NoteTaker"
-        contentHost.Controls.SetChildIndex(Me.TextBoxNoteBody, 0)
-        contentHost.Controls.SetChildIndex(Me.ButtonSaveNote, 0)
-        contentHost.Controls.SetChildIndex(Me.PicStatus, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.TextBoxNoteBody, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.ButtonSaveNote, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.PicStatus, 0)
         CType(Me.PicStatus, System.ComponentModel.ISupportInitialize).EndInit()
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
         Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
 
     End Sub
     Friend WithEvents TextBoxNoteBody As RichTextBox
     Friend WithEvents ButtonSaveNote As RoundedButton
     Friend WithEvents PicStatus As PictureBox
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class

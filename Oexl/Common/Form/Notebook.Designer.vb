@@ -22,6 +22,7 @@ Partial Class Notebook
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Notebook))
         Me.ListBoxNotes = New System.Windows.Forms.ListBox()
         Me.TextBoxNotes = New System.Windows.Forms.RichTextBox()
@@ -99,32 +100,27 @@ Partial Class Notebook
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(980, 755)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.ImmatatoButton)
-        contentHost.Controls.Add(Me.ButtonTakeNote)
-        contentHost.Controls.Add(Me.ButtonOpenNotesFolder)
-        contentHost.Controls.Add(Me.TextBoxNotes)
-        contentHost.Controls.Add(Me.ListBoxNotes)
+        Me.ClientSize = New System.Drawing.Size(992, 807)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(980, 755)
+        Me.ContentHost.Controls.Add(Me.ImmatatoButton)
+        Me.ContentHost.Controls.Add(Me.ButtonTakeNote)
+        Me.ContentHost.Controls.Add(Me.ButtonOpenNotesFolder)
+        Me.ContentHost.Controls.Add(Me.TextBoxNotes)
+        Me.ContentHost.Controls.Add(Me.ListBoxNotes)
         Me.ForeColor = System.Drawing.Color.DarkOrchid
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(6, 8, 6, 8)
         Me.Name = "Notebook"
-        Me.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Text = "Notes"
-        contentHost.Controls.SetChildIndex(Me.ListBoxNotes, 0)
-        contentHost.Controls.SetChildIndex(Me.TextBoxNotes, 0)
-        contentHost.Controls.SetChildIndex(Me.ButtonOpenNotesFolder, 0)
-        contentHost.Controls.SetChildIndex(Me.ButtonTakeNote, 0)
-        contentHost.Controls.SetChildIndex(Me.ImmatatoButton, 0)
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
+        Me.ContentHost.Controls.SetChildIndex(Me.ListBoxNotes, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.TextBoxNotes, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.ButtonOpenNotesFolder, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.ButtonTakeNote, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.ImmatatoButton, 0)
         Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
 
     End Sub
@@ -134,4 +130,5 @@ Partial Class Notebook
     Friend WithEvents ButtonOpenNotesFolder As RoundedButton
     Friend WithEvents ButtonTakeNote As RoundedButton
     Friend WithEvents ImmatatoButton As RoundedButton
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class

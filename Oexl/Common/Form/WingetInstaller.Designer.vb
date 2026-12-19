@@ -22,6 +22,7 @@ Partial Class WingetInstaller
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(WingetInstaller))
         Me.ComboBoxApps = New System.Windows.Forms.ComboBox()
         Me.TextBox1 = New System.Windows.Forms.TextBox()
@@ -66,26 +67,22 @@ Partial Class WingetInstaller
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(398, 302)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.ButtonExecute)
-        contentHost.Controls.Add(Me.TextBox1)
-        contentHost.Controls.Add(Me.ComboBoxApps)
+        Me.ClientSize = New System.Drawing.Size(410, 354)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(398, 302)
+        Me.ContentHost.Controls.Add(Me.ButtonExecute)
+        Me.ContentHost.Controls.Add(Me.TextBox1)
+        Me.ContentHost.Controls.Add(Me.ComboBoxApps)
         Me.ForeColor = System.Drawing.Color.DarkOrchid
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "WingetInstaller"
         Me.Text = "WingetInstaller"
-        contentHost.Controls.SetChildIndex(Me.ComboBoxApps, 0)
-        contentHost.Controls.SetChildIndex(Me.TextBox1, 0)
-        contentHost.Controls.SetChildIndex(Me.ButtonExecute, 0)
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
+        Me.ContentHost.Controls.SetChildIndex(Me.ComboBoxApps, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.TextBox1, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.ButtonExecute, 0)
         Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -94,4 +91,5 @@ Partial Class WingetInstaller
     Friend WithEvents ComboBoxApps As ComboBox
     Friend WithEvents TextBox1 As TextBox
     Friend WithEvents ButtonExecute As Button
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class

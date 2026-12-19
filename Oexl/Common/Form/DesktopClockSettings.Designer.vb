@@ -22,6 +22,7 @@ Partial Class DesktopClockSettings
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(DesktopClockSettings))
         Me.LabelClockLabelLabel = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
@@ -109,36 +110,31 @@ Partial Class DesktopClockSettings
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(445, 129)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.LabelClockLabelLabel)
-        contentHost.Controls.Add(Me.Label1)
-        contentHost.Controls.Add(Me.LabelTimeZone)
-        contentHost.Controls.Add(Me.TextBoxClockLabel)
-        contentHost.Controls.Add(Me.CheckBoxSeconds)
-        contentHost.Controls.Add(Me.ComboBoxUTC)
-        contentHost.Controls.Add(Me.ComboBoxFormat)
+        Me.ClientSize = New System.Drawing.Size(457, 181)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(445, 129)
+        Me.ContentHost.Controls.Add(Me.LabelClockLabelLabel)
+        Me.ContentHost.Controls.Add(Me.Label1)
+        Me.ContentHost.Controls.Add(Me.LabelTimeZone)
+        Me.ContentHost.Controls.Add(Me.TextBoxClockLabel)
+        Me.ContentHost.Controls.Add(Me.CheckBoxSeconds)
+        Me.ContentHost.Controls.Add(Me.ComboBoxUTC)
+        Me.ContentHost.Controls.Add(Me.ComboBoxFormat)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(6, 8, 6, 8)
         Me.Name = "DesktopClockSettings"
-        Me.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Text = "DesktopClockSettings"
-        contentHost.Controls.SetChildIndex(Me.ComboBoxFormat, 0)
-        contentHost.Controls.SetChildIndex(Me.ComboBoxUTC, 0)
-        contentHost.Controls.SetChildIndex(Me.CheckBoxSeconds, 0)
-        contentHost.Controls.SetChildIndex(Me.TextBoxClockLabel, 0)
-        contentHost.Controls.SetChildIndex(Me.LabelTimeZone, 0)
-        contentHost.Controls.SetChildIndex(Me.Label1, 0)
-        contentHost.Controls.SetChildIndex(Me.LabelClockLabelLabel, 0)
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
+        Me.ContentHost.Controls.SetChildIndex(Me.ComboBoxFormat, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.ComboBoxUTC, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.CheckBoxSeconds, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.TextBoxClockLabel, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.LabelTimeZone, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.Label1, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.LabelClockLabelLabel, 0)
         Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -151,4 +147,5 @@ Partial Class DesktopClockSettings
     Friend WithEvents CheckBoxSeconds As CheckBox
     Friend WithEvents ComboBoxUTC As ComboBox
     Friend WithEvents ComboBoxFormat As ComboBox
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class

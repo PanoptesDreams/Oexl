@@ -22,6 +22,7 @@ Partial Class Updater
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.ContentHost = New System.Windows.Forms.Panel()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Updater))
         Me.LabelCurrentVersion = New System.Windows.Forms.Label()
         Me.LabelVersionAlert = New System.Windows.Forms.Label()
@@ -79,28 +80,24 @@ Partial Class Updater
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(10.0!, 22.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(693, 197)
-        Dim contentHost As New System.Windows.Forms.Panel()
-        contentHost.Name = "ContentHost"
-        contentHost.Size = Me.ClientSize
-        contentHost.Controls.Add(Me.LabelWebVersion)
-        contentHost.Controls.Add(Me.LabelVersionAlert)
-        contentHost.Controls.Add(Me.LabelCurrentVersion)
-        contentHost.Controls.Add(Me.ButtonFetchUpdate)
+        Me.ClientSize = New System.Drawing.Size(705, 249)
+        Me.ContentHost.Name = "ContentHost"
+        Me.ContentHost.Size = New System.Drawing.Size(693, 197)
+        Me.ContentHost.Controls.Add(Me.LabelWebVersion)
+        Me.ContentHost.Controls.Add(Me.LabelVersionAlert)
+        Me.ContentHost.Controls.Add(Me.LabelCurrentVersion)
+        Me.ContentHost.Controls.Add(Me.ButtonFetchUpdate)
         Me.ForeColor = System.Drawing.Color.Indigo
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "Updater"
         Me.Text = "Updater"
-        contentHost.Controls.SetChildIndex(Me.ButtonFetchUpdate, 0)
-        contentHost.Controls.SetChildIndex(Me.LabelCurrentVersion, 0)
-        contentHost.Controls.SetChildIndex(Me.LabelVersionAlert, 0)
-        contentHost.Controls.SetChildIndex(Me.LabelWebVersion, 0)
-        Dim border As Integer = Math.Max(1, CInt(My.Settings.FormBorderThickness))
-        Me.ClientSize = New System.Drawing.Size(Me.ClientSize.Width + 2 * border, Me.ClientSize.Height + 40 + 2 * border)
-        Me.ApplyBorderThickness()
+        Me.ContentHost.Controls.SetChildIndex(Me.ButtonFetchUpdate, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.LabelCurrentVersion, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.LabelVersionAlert, 0)
+        Me.ContentHost.Controls.SetChildIndex(Me.LabelWebVersion, 0)
         Me.PanelBody.Padding = New System.Windows.Forms.Padding(0, 40, 0, 0)
-        Me.PanelBody.Controls.Add(contentHost)
-        contentHost.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.PanelBody.Controls.Add(Me.ContentHost)
+        Me.ContentHost.Dock = System.Windows.Forms.DockStyle.Fill
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -109,4 +106,5 @@ Partial Class Updater
     Friend WithEvents LabelVersionAlert As Label
     Friend WithEvents LabelWebVersion As Label
     Friend WithEvents ButtonFetchUpdate As RoundedButton
+    Friend WithEvents ContentHost As System.Windows.Forms.Panel
 End Class
